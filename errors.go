@@ -4,7 +4,7 @@ package api
 
 import (
 	json "encoding/json"
-	core "sdk/core"
+	core "github.com/insion-co/go/core"
 )
 
 // The request is invalid.

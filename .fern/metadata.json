@@ -4,7 +4,7 @@
   "generatorVersion": "1.49.6",
   "generatorConfig": {
     "module": {
-      "path": "sdk"
+      "path": "github.com/insion-co/go"
     }
   },
   "originGitCommit": "d549a1ae250d149189be58081302356d0f9819c3",

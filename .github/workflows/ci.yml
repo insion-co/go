@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v6
+
+      - name: Set up Go
+        uses: actions/setup-go@v6
+        with:
+          go-version-file: go.mod
+          cache: true
+
+      - name: Verify formatting
+        run: test -z "$(gofmt -l .)"
+
+      - name: Verify module files
+        run: |
+          go mod tidy
+          git diff --exit-code -- go.mod go.sum
+
+      - name: Vet
+        run: go vet ./...
+
+      - name: Start WireMock
+        run: |
+          docker compose -f wiremock/docker-compose.test.yml up --detach --wait
+          port="$(docker compose -f wiremock/docker-compose.test.yml port wiremock 8080)"
+          echo "WIREMOCK_URL=http://localhost:${port##*:}" >> "$GITHUB_ENV"
+
+      - name: Test
+        run: go test -race ./...
+
+      - name: Stop WireMock
+        if: always()
+        run: docker compose -f wiremock/docker-compose.test.yml down

@@ -5,8 +5,8 @@ package api
 import (
 	json "encoding/json"
 	fmt "fmt"
+	internal "github.com/insion-co/go/internal"
 	big "math/big"
-	internal "sdk/internal"
 	time "time"
 )
 

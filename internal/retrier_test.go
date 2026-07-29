@@ -11,9 +11,9 @@ import (
 	"testing"
 	"time"
 
+	"github.com/insion-co/go/core"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
-	"sdk/core"
 )
 
 type RetryTestCase struct {

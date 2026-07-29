@@ -4,11 +4,11 @@ package client
 
 import (
 	context "context"
+	sdk "github.com/insion-co/go"
+	core "github.com/insion-co/go/core"
+	internal "github.com/insion-co/go/internal"
+	option "github.com/insion-co/go/option"
 	http "net/http"
-	sdk "sdk"
-	core "sdk/core"
-	internal "sdk/internal"
-	option "sdk/option"
 )
 
 type RawClient struct {

@@ -13,7 +13,7 @@ import (
 	"reflect"
 	"strings"
 
-	"sdk/core"
+	"github.com/insion-co/go/core"
 )
 
 const (

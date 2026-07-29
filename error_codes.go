@@ -3,8 +3,8 @@
 package api
 
 import (
-	core "sdk/core"
-	internal "sdk/internal"
+	core "github.com/insion-co/go/core"
+	internal "github.com/insion-co/go/internal"
 )
 
 var ErrorCodes internal.ErrorCodes = internal.ErrorCodes{

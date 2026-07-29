@@ -1,4 +1,4 @@
-module sdk
+module github.com/insion-co/go
 
 go 1.21
 

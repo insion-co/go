@@ -1,6 +1,8 @@
 # Insion Go Library
 
 [![fern shield](https://img.shields.io/badge/%F0%9F%8C%BF-Built%20with%20Fern-brightgreen)](https://buildwithfern.com?utm_source=github&utm_medium=github&utm_campaign=readme&utm_source=Insion%2FGo)
+[![Go Reference](https://pkg.go.dev/badge/github.com/insion-co/go.svg)](https://pkg.go.dev/github.com/insion-co/go)
+[![CI](https://github.com/insion-co/go/actions/workflows/ci.yml/badge.svg)](https://github.com/insion-co/go/actions/workflows/ci.yml)
 
 The Insion Go library provides convenient access to the Insion APIs from Go.
 
@@ -24,36 +26,45 @@ A full reference for this library is available [here](./reference.md).
 
 ## Usage
 
+Install the SDK:
+
+```sh
+go get github.com/insion-co/go
+```
+
 Instantiate and use the client with the following:
 
 ```go
 package example
 
 import (
-    context "context"
-    sdk "sdk"
-    client "sdk/client"
-    option "sdk/option"
+    "context"
+    "log"
+    "os"
+
+    insion "github.com/insion-co/go"
+    "github.com/insion-co/go/client"
+    "github.com/insion-co/go/option"
 )
 
-func do() {
-    client := client.NewClient(
-        option.WithToken(
-            "<token>",
-        ),
+func moderate(ctx context.Context) error {
+    insionClient := client.NewClient(
+        option.WithToken(os.Getenv("INSION_API_KEY")),
     )
-    request := &sdk.ModerateRequest{
-        ClientID: "clientId",
-        Name: "name",
-        Entity: "entity",
-        Content: &sdk.Content{
-            String: "content",
+    request := &insion.ModerateRequest{
+        ClientID: "record-123",
+        Name:     "comment",
+        Entity:   "comment",
+        Content: &insion.Content{
+            String: "Content to moderate",
         },
     }
-    client.ModerateARecord(
-        context.TODO(),
-        request,
-    )
+    response, err := insionClient.ModerateARecord(ctx, request)
+    if err != nil {
+        return err
+    }
+    log.Printf("moderation status: %s", response.Status)
+    return nil
 }
 ```
 
@@ -63,8 +74,8 @@ You can choose between different environments by using the `option.WithBaseURL` 
 URL, which is particularly useful in test environments.
 
 ```go
-client := client.NewClient(
-    option.WithBaseURL(api.Environments.Default),
+insionClient := client.NewClient(
+    option.WithBaseURL(insion.Environments.Default),
 )
 ```
 
@@ -77,7 +88,7 @@ with the `errors.Is` and `errors.As` APIs, so you can access the error like so:
 response, err := client.ModerateARecord(...)
 if err != nil {
     var apiError *core.APIError
-    if errors.As(err, apiError) {
+    if errors.As(err, &apiError) {
         // Do something with the API error ...
     }
     return err
@@ -98,7 +109,7 @@ specified on the client so that they're applied on every request, or for an indi
 
 ```go
 // Specify default options applied on every request.
-client := client.NewClient(
+insionClient := client.NewClient(
     option.WithToken("<YOUR_API_KEY>"),
     option.WithHTTPClient(
         &http.Client{
@@ -108,7 +119,7 @@ client := client.NewClient(
 )
 
 // Specify options for an individual request.
-response, err := client.ModerateARecord(
+response, err := insionClient.ModerateARecord(
     ...,
     option.WithToken("<YOUR_API_KEY>"),
 )
@@ -123,7 +134,7 @@ when you need to examine the response headers received from the API call. (When 
 the raw HTTP response data will be included automatically in the Page response object.)
 
 ```go
-response, err := client.WithRawResponse.ModerateARecord(...)
+response, err := insionClient.WithRawResponse.ModerateARecord(...)
 if err != nil {
     return err
 }

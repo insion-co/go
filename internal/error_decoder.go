@@ -8,7 +8,7 @@ import (
 	"io"
 	"net/http"
 
-	"sdk/core"
+	"github.com/insion-co/go/core"
 )
 
 // ErrorCodes maps HTTP status codes to error constructors.
