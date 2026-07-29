@@ -1,0 +1,303 @@
+{
+  "mappings": [
+    {
+      "id": "08c7f0df-d81d-4668-a72a-b4ab556145e5",
+      "name": "Moderate a record - default",
+      "request": {
+        "urlPathTemplate": "/api/v1/moderate",
+        "method": "POST",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"id\": \"id\",\n  \"status\": \"Compliant\",\n  \"moderation\": \"moderation\",\n  \"user\": \"user\",\n  \"message\": \"Success\",\n  \"flagged\": true,\n  \"categoryIds\": [\n    \"categoryIds\"\n  ]\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "08c7f0df-d81d-4668-a72a-b4ab556145e5",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "a2570dc8-a750-4592-970d-9cabb335749c",
+      "name": "Ingest a record - default",
+      "request": {
+        "urlPathTemplate": "/api/v1/ingest",
+        "method": "POST",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"message\": \"Success\",\n  \"id\": \"id\",\n  \"moderation\": \"moderation\",\n  \"user\": \"user\"\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "a2570dc8-a750-4592-970d-9cabb335749c",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "271e6633-338d-473a-931a-9f849477fc12",
+      "name": "Delete a record - default",
+      "request": {
+        "urlPathTemplate": "/api/v1/ingest",
+        "method": "DELETE",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"message\": \"Success\"\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "271e6633-338d-473a-931a-9f849477fc12",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "5b361577-bd11-403c-9585-76ddcfc75f59",
+      "name": "Ingest a user - default",
+      "request": {
+        "urlPathTemplate": "/api/v1/ingest/user",
+        "method": "POST",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"message\": \"Success\",\n  \"id\": \"id\"\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "5b361577-bd11-403c-9585-76ddcfc75f59",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "fb3e717b-5bfc-4e21-8841-deb9cdd07464",
+      "name": "List records - default",
+      "request": {
+        "urlPathTemplate": "/api/v1/records",
+        "method": "GET",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"data\": [\n    {\n      \"id\": \"id\",\n      \"clientId\": \"clientId\",\n      \"clientUrl\": \"clientUrl\",\n      \"name\": \"name\",\n      \"entity\": \"entity\",\n      \"protected\": true,\n      \"metadata\": {\n        \"key\": \"value\"\n      },\n      \"createdAt\": \"2024-01-15T09:30:00Z\",\n      \"updatedAt\": \"2024-01-15T09:30:00Z\",\n      \"moderationStatus\": \"Compliant\",\n      \"moderationStatusCreatedAt\": \"2024-01-15T09:30:00Z\",\n      \"moderationPending\": true,\n      \"moderationPendingCreatedAt\": \"2024-01-15T09:30:00Z\",\n      \"user\": \"user\"\n    }\n  ],\n  \"has_more\": true\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "fb3e717b-5bfc-4e21-8841-deb9cdd07464",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      },
+      "postServeActions": []
+    },
+    {
+      "id": "5b13d05b-40c9-46c1-acd5-76d0758fd2d3",
+      "name": "Retrieve a record - default",
+      "request": {
+        "urlPathTemplate": "/api/v1/records/{recordId}",
+        "method": "GET",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        },
+        "pathParameters": {
+          "recordId": {
+            "equalTo": "recordId"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"data\": {\n    \"id\": \"id\",\n    \"clientId\": \"clientId\",\n    \"clientUrl\": \"clientUrl\",\n    \"name\": \"name\",\n    \"entity\": \"entity\",\n    \"protected\": true,\n    \"metadata\": {\n      \"key\": \"value\"\n    },\n    \"createdAt\": \"2024-01-15T09:30:00Z\",\n    \"updatedAt\": \"2024-01-15T09:30:00Z\",\n    \"moderationStatus\": \"Compliant\",\n    \"moderationStatusCreatedAt\": \"2024-01-15T09:30:00Z\",\n    \"moderationPending\": true,\n    \"moderationPendingCreatedAt\": \"2024-01-15T09:30:00Z\",\n    \"user\": \"user\"\n  }\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "5b13d05b-40c9-46c1-acd5-76d0758fd2d3",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "1c5e20a6-cc15-4be3-84f5-b826e6ca19c6",
+      "name": "List users - default",
+      "request": {
+        "urlPathTemplate": "/api/v1/users",
+        "method": "GET",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"data\": [\n    {\n      \"id\": \"id\",\n      \"clientId\": \"clientId\",\n      \"clientUrl\": \"clientUrl\",\n      \"email\": \"email\",\n      \"name\": \"name\",\n      \"username\": \"username\",\n      \"protected\": true,\n      \"metadata\": {\n        \"key\": \"value\"\n      },\n      \"createdAt\": \"2024-01-15T09:30:00Z\",\n      \"updatedAt\": \"2024-01-15T09:30:00Z\",\n      \"actionStatus\": \"Compliant\",\n      \"actionStatusCreatedAt\": \"2024-01-15T09:30:00Z\",\n      \"appealUrl\": \"appealUrl\"\n    }\n  ],\n  \"has_more\": true\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "1c5e20a6-cc15-4be3-84f5-b826e6ca19c6",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      },
+      "postServeActions": []
+    },
+    {
+      "id": "6853eb95-2ba5-4305-84db-06bcfeb512f3",
+      "name": "Retrieve a user - default",
+      "request": {
+        "urlPathTemplate": "/api/v1/users/{userId}",
+        "method": "GET",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        },
+        "pathParameters": {
+          "userId": {
+            "equalTo": "userId"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"data\": {\n    \"id\": \"id\",\n    \"clientId\": \"clientId\",\n    \"clientUrl\": \"clientUrl\",\n    \"email\": \"email\",\n    \"name\": \"name\",\n    \"username\": \"username\",\n    \"protected\": true,\n    \"metadata\": {\n      \"key\": \"value\"\n    },\n    \"createdAt\": \"2024-01-15T09:30:00Z\",\n    \"updatedAt\": \"2024-01-15T09:30:00Z\",\n    \"actionStatus\": \"Compliant\",\n    \"actionStatusCreatedAt\": \"2024-01-15T09:30:00Z\",\n    \"appealUrl\": \"appealUrl\"\n  }\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "6853eb95-2ba5-4305-84db-06bcfeb512f3",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "2d3c8985-b5c4-476f-b87e-b6345b45964a",
+      "name": "Create an appeal - default",
+      "request": {
+        "urlPathTemplate": "/api/v1/users/{userId}/create_appeal",
+        "method": "POST",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        },
+        "pathParameters": {
+          "userId": {
+            "equalTo": "userId"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"data\": {\n    \"id\": \"id\",\n    \"actionStatus\": \"Compliant\",\n    \"actionStatusCreatedAt\": \"2024-01-15T09:30:00Z\",\n    \"createdAt\": \"2024-01-15T09:30:00Z\",\n    \"updatedAt\": \"2024-01-15T09:30:00Z\",\n    \"appealUrl\": \"appealUrl\"\n  }\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "2d3c8985-b5c4-476f-b87e-b6345b45964a",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    }
+  ],
+  "meta": {
+    "total": 9
+  }
+}
