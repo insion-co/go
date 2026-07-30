@@ -3,11 +3,12 @@
   "generatorName": "fernapi/fern-go-sdk",
   "generatorVersion": "1.49.6",
   "generatorConfig": {
+    "packageName": "insion",
     "module": {
       "path": "github.com/insion-co/go"
     }
   },
-  "originGitCommit": "d549a1ae250d149189be58081302356d0f9819c3",
+  "originGitCommit": "35704c1bf6b3c6e1fa3b33971a4753130557ef8e",
   "originGitCommitIsDirty": true,
   "invokedBy": "manual"
 }

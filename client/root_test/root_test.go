@@ -6,13 +6,13 @@ import (
 	bytes "bytes"
 	context "context"
 	json "encoding/json"
-	sdk "github.com/insion-co/go"
-	client "github.com/insion-co/go/client"
-	option "github.com/insion-co/go/option"
 	http "net/http"
 	os "os"
 	testing "testing"
 
+	insion "github.com/insion-co/go"
+	client "github.com/insion-co/go/client"
+	option "github.com/insion-co/go/option"
 	require "github.com/stretchr/testify/require"
 )
 
@@ -88,11 +88,11 @@ func TestModerateARecordWithWireMock(
 		option.WithBaseURL(WireMockBaseURL),
 		option.WithToken("test-token"),
 	)
-	request := &sdk.ModerateRequest{
+	request := &insion.ModerateRequest{
 		ClientID: "clientId",
 		Name:     "name",
 		Entity:   "entity",
-		Content: &sdk.Content{
+		Content: &insion.Content{
 			String: "content",
 		},
 	}
@@ -119,11 +119,11 @@ func TestIngestARecordWithWireMock(
 		option.WithBaseURL(WireMockBaseURL),
 		option.WithToken("test-token"),
 	)
-	request := &sdk.RecordInput{
+	request := &insion.RecordInput{
 		ClientID: "clientId",
 		Name:     "name",
 		Entity:   "entity",
-		Content: &sdk.Content{
+		Content: &insion.Content{
 			String: "content",
 		},
 	}
@@ -150,7 +150,7 @@ func TestDeleteARecordWithWireMock(
 		option.WithBaseURL(WireMockBaseURL),
 		option.WithToken("test-token"),
 	)
-	request := &sdk.DeleteAPIV1IngestRequest{
+	request := &insion.DeleteAPIV1IngestRequest{
 		ClientID: "clientId",
 	}
 	_, invocationErr := client.DeleteARecord(
@@ -176,7 +176,7 @@ func TestIngestAUserWithWireMock(
 		option.WithBaseURL(WireMockBaseURL),
 		option.WithToken("test-token"),
 	)
-	request := &sdk.UserInput{
+	request := &insion.UserInput{
 		ClientID: "clientId",
 	}
 	_, invocationErr := client.IngestAUser(
@@ -202,7 +202,7 @@ func TestListRecordsWithWireMock(
 		option.WithBaseURL(WireMockBaseURL),
 		option.WithToken("test-token"),
 	)
-	request := &sdk.GetAPIV1RecordsRequest{}
+	request := &insion.GetAPIV1RecordsRequest{}
 	_, invocationErr := client.ListRecords(
 		context.TODO(),
 		request,
@@ -226,7 +226,7 @@ func TestRetrieveARecordWithWireMock(
 		option.WithBaseURL(WireMockBaseURL),
 		option.WithToken("test-token"),
 	)
-	request := &sdk.GetAPIV1RecordsRecordIDRequest{
+	request := &insion.GetAPIV1RecordsRecordIDRequest{
 		RecordID: "recordId",
 	}
 	_, invocationErr := client.RetrieveARecord(
@@ -252,7 +252,7 @@ func TestListUsersWithWireMock(
 		option.WithBaseURL(WireMockBaseURL),
 		option.WithToken("test-token"),
 	)
-	request := &sdk.GetAPIV1UsersRequest{}
+	request := &insion.GetAPIV1UsersRequest{}
 	_, invocationErr := client.ListUsers(
 		context.TODO(),
 		request,
@@ -276,7 +276,7 @@ func TestRetrieveAUserWithWireMock(
 		option.WithBaseURL(WireMockBaseURL),
 		option.WithToken("test-token"),
 	)
-	request := &sdk.GetAPIV1UsersUserIDRequest{
+	request := &insion.GetAPIV1UsersUserIDRequest{
 		UserID: "userId",
 	}
 	_, invocationErr := client.RetrieveAUser(
@@ -302,7 +302,7 @@ func TestCreateAnAppealWithWireMock(
 		option.WithBaseURL(WireMockBaseURL),
 		option.WithToken("test-token"),
 	)
-	request := &sdk.PostAPIV1UsersUserIDCreateAppealRequest{
+	request := &insion.PostAPIV1UsersUserIDCreateAppealRequest{
 		UserID: "userId",
 		Text:   "text",
 	}

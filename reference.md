@@ -1,5 +1,5 @@
 # Reference
-<details><summary><code>client.ModerateARecord(request) -> *sdk.ModerateResponse</code></summary>
+<details><summary><code>client.ModerateARecord(request) -> *insion.ModerateResponse</code></summary>
 <dl>
 <dd>
 
@@ -26,11 +26,11 @@ Create or update a record and return its moderation result immediately.
 <dd>
 
 ```go
-request := &sdk.ModerateRequest{
+request := &insion.ModerateRequest{
         ClientID: "clientId",
         Name: "name",
         Entity: "entity",
-        Content: &sdk.Content{
+        Content: &insion.Content{
             String: "content",
         },
     }
@@ -65,7 +65,7 @@ client.ModerateARecord(
 </dl>
 </details>
 
-<details><summary><code>client.IngestARecord(request) -> *sdk.IngestRecordResponse</code></summary>
+<details><summary><code>client.IngestARecord(request) -> *insion.IngestRecordResponse</code></summary>
 <dl>
 <dd>
 
@@ -92,11 +92,11 @@ Create or update a content record for asynchronous moderation. Results are deliv
 <dd>
 
 ```go
-request := &sdk.RecordInput{
+request := &insion.RecordInput{
         ClientID: "clientId",
         Name: "name",
         Entity: "entity",
-        Content: &sdk.Content{
+        Content: &insion.Content{
             String: "content",
         },
     }
@@ -119,7 +119,7 @@ client.IngestARecord(
 <dl>
 <dd>
 
-**request:** `sdk.IngestRecordRequest` 
+**request:** `insion.IngestRecordRequest` 
     
 </dd>
 </dl>
@@ -131,7 +131,7 @@ client.IngestARecord(
 </dl>
 </details>
 
-<details><summary><code>client.DeleteARecord(request) -> *sdk.SuccessResponse</code></summary>
+<details><summary><code>client.DeleteARecord(request) -> *insion.SuccessResponse</code></summary>
 <dl>
 <dd>
 
@@ -158,7 +158,7 @@ Remove a record from the moderation system by its client ID.
 <dd>
 
 ```go
-request := &sdk.DeleteAPIV1IngestRequest{
+request := &insion.DeleteAPIV1IngestRequest{
         ClientID: "clientId",
     }
 client.DeleteARecord(
@@ -192,7 +192,7 @@ client.DeleteARecord(
 </dl>
 </details>
 
-<details><summary><code>client.IngestAUser(request) -> *sdk.IngestUserResponse</code></summary>
+<details><summary><code>client.IngestAUser(request) -> *insion.IngestUserResponse</code></summary>
 <dl>
 <dd>
 
@@ -219,7 +219,7 @@ Create or update a user without ingesting a record.
 <dd>
 
 ```go
-request := &sdk.UserInput{
+request := &insion.UserInput{
         ClientID: "clientId",
     }
 client.IngestAUser(
@@ -241,7 +241,7 @@ client.IngestAUser(
 <dl>
 <dd>
 
-**request:** `*sdk.UserInput` 
+**request:** `*insion.UserInput` 
     
 </dd>
 </dl>
@@ -253,7 +253,7 @@ client.IngestAUser(
 </dl>
 </details>
 
-<details><summary><code>client.ListRecords() -> *sdk.ListRecordsResponse</code></summary>
+<details><summary><code>client.ListRecords() -> *insion.ListRecordsResponse</code></summary>
 <dl>
 <dd>
 
@@ -280,7 +280,7 @@ List the records belonging to the authenticated organization.
 <dd>
 
 ```go
-request := &sdk.GetAPIV1RecordsRequest{}
+request := &insion.GetAPIV1RecordsRequest{}
 client.ListRecords(
         context.TODO(),
         request,
@@ -348,7 +348,7 @@ client.ListRecords(
 <dl>
 <dd>
 
-**status:** `*sdk.GetAPIV1RecordsRequestStatus` — Filter by moderation status.
+**status:** `*insion.GetAPIV1RecordsRequestStatus` — Filter by moderation status.
     
 </dd>
 </dl>
@@ -360,7 +360,7 @@ client.ListRecords(
 </dl>
 </details>
 
-<details><summary><code>client.RetrieveARecord(RecordID) -> *sdk.RecordResponse</code></summary>
+<details><summary><code>client.RetrieveARecord(RecordID) -> *insion.RecordResponse</code></summary>
 <dl>
 <dd>
 
@@ -387,7 +387,7 @@ Retrieve one record by its Insion record ID.
 <dd>
 
 ```go
-request := &sdk.GetAPIV1RecordsRecordIDRequest{
+request := &insion.GetAPIV1RecordsRecordIDRequest{
         RecordID: "recordId",
     }
 client.RetrieveARecord(
@@ -421,7 +421,7 @@ client.RetrieveARecord(
 </dl>
 </details>
 
-<details><summary><code>client.ListUsers() -> *sdk.ListUsersResponse</code></summary>
+<details><summary><code>client.ListUsers() -> *insion.ListUsersResponse</code></summary>
 <dl>
 <dd>
 
@@ -448,7 +448,7 @@ List the users belonging to the authenticated organization.
 <dd>
 
 ```go
-request := &sdk.GetAPIV1UsersRequest{}
+request := &insion.GetAPIV1UsersRequest{}
 client.ListUsers(
         context.TODO(),
         request,
@@ -508,7 +508,7 @@ client.ListUsers(
 <dl>
 <dd>
 
-**status:** `*sdk.GetAPIV1UsersRequestStatus` — Filter by user action status.
+**status:** `*insion.GetAPIV1UsersRequestStatus` — Filter by user action status.
     
 </dd>
 </dl>
@@ -528,7 +528,7 @@ client.ListUsers(
 </dl>
 </details>
 
-<details><summary><code>client.RetrieveAUser(UserID) -> *sdk.UserResponse</code></summary>
+<details><summary><code>client.RetrieveAUser(UserID) -> *insion.UserResponse</code></summary>
 <dl>
 <dd>
 
@@ -555,7 +555,7 @@ Retrieve one user by its Insion user ID.
 <dd>
 
 ```go
-request := &sdk.GetAPIV1UsersUserIDRequest{
+request := &insion.GetAPIV1UsersUserIDRequest{
         UserID: "userId",
     }
 client.RetrieveAUser(
@@ -589,7 +589,7 @@ client.RetrieveAUser(
 </dl>
 </details>
 
-<details><summary><code>client.CreateAnAppeal(UserID, request) -> *sdk.CreateAppealResponse</code></summary>
+<details><summary><code>client.CreateAnAppeal(UserID, request) -> *insion.CreateAppealResponse</code></summary>
 <dl>
 <dd>
 
@@ -616,7 +616,7 @@ Create an appeal for a suspended user. Appeals must be enabled for the organizat
 <dd>
 
 ```go
-request := &sdk.PostAPIV1UsersUserIDCreateAppealRequest{
+request := &insion.PostAPIV1UsersUserIDCreateAppealRequest{
         UserID: "userId",
         Text: "text",
     }

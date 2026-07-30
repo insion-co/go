@@ -4,7 +4,8 @@ package client
 
 import (
 	context "context"
-	sdk "github.com/insion-co/go"
+
+	insion "github.com/insion-co/go"
 	core "github.com/insion-co/go/core"
 	internal "github.com/insion-co/go/internal"
 	option "github.com/insion-co/go/option"
@@ -37,9 +38,9 @@ func NewClient(opts ...option.RequestOption) *Client {
 // Create or update a record and return its moderation result immediately.
 func (c *Client) ModerateARecord(
 	ctx context.Context,
-	request *sdk.ModerateRequest,
+	request *insion.ModerateRequest,
 	opts ...option.RequestOption,
-) (*sdk.ModerateResponse, error) {
+) (*insion.ModerateResponse, error) {
 	response, err := c.WithRawResponse.ModerateARecord(
 		ctx,
 		request,
@@ -54,9 +55,9 @@ func (c *Client) ModerateARecord(
 // Create or update a content record for asynchronous moderation. Results are delivered through webhook events when moderation is performed.
 func (c *Client) IngestARecord(
 	ctx context.Context,
-	request sdk.IngestRecordRequest,
+	request insion.IngestRecordRequest,
 	opts ...option.RequestOption,
-) (*sdk.IngestRecordResponse, error) {
+) (*insion.IngestRecordResponse, error) {
 	response, err := c.WithRawResponse.IngestARecord(
 		ctx,
 		request,
@@ -71,9 +72,9 @@ func (c *Client) IngestARecord(
 // Remove a record from the moderation system by its client ID.
 func (c *Client) DeleteARecord(
 	ctx context.Context,
-	request *sdk.DeleteAPIV1IngestRequest,
+	request *insion.DeleteAPIV1IngestRequest,
 	opts ...option.RequestOption,
-) (*sdk.SuccessResponse, error) {
+) (*insion.SuccessResponse, error) {
 	response, err := c.WithRawResponse.DeleteARecord(
 		ctx,
 		request,
@@ -88,9 +89,9 @@ func (c *Client) DeleteARecord(
 // Create or update a user without ingesting a record.
 func (c *Client) IngestAUser(
 	ctx context.Context,
-	request *sdk.UserInput,
+	request *insion.UserInput,
 	opts ...option.RequestOption,
-) (*sdk.IngestUserResponse, error) {
+) (*insion.IngestUserResponse, error) {
 	response, err := c.WithRawResponse.IngestAUser(
 		ctx,
 		request,
@@ -105,9 +106,9 @@ func (c *Client) IngestAUser(
 // List the records belonging to the authenticated organization.
 func (c *Client) ListRecords(
 	ctx context.Context,
-	request *sdk.GetAPIV1RecordsRequest,
+	request *insion.GetAPIV1RecordsRequest,
 	opts ...option.RequestOption,
-) (*sdk.ListRecordsResponse, error) {
+) (*insion.ListRecordsResponse, error) {
 	response, err := c.WithRawResponse.ListRecords(
 		ctx,
 		request,
@@ -122,9 +123,9 @@ func (c *Client) ListRecords(
 // Retrieve one record by its Insion record ID.
 func (c *Client) RetrieveARecord(
 	ctx context.Context,
-	request *sdk.GetAPIV1RecordsRecordIDRequest,
+	request *insion.GetAPIV1RecordsRecordIDRequest,
 	opts ...option.RequestOption,
-) (*sdk.RecordResponse, error) {
+) (*insion.RecordResponse, error) {
 	response, err := c.WithRawResponse.RetrieveARecord(
 		ctx,
 		request,
@@ -139,9 +140,9 @@ func (c *Client) RetrieveARecord(
 // List the users belonging to the authenticated organization.
 func (c *Client) ListUsers(
 	ctx context.Context,
-	request *sdk.GetAPIV1UsersRequest,
+	request *insion.GetAPIV1UsersRequest,
 	opts ...option.RequestOption,
-) (*sdk.ListUsersResponse, error) {
+) (*insion.ListUsersResponse, error) {
 	response, err := c.WithRawResponse.ListUsers(
 		ctx,
 		request,
@@ -156,9 +157,9 @@ func (c *Client) ListUsers(
 // Retrieve one user by its Insion user ID.
 func (c *Client) RetrieveAUser(
 	ctx context.Context,
-	request *sdk.GetAPIV1UsersUserIDRequest,
+	request *insion.GetAPIV1UsersUserIDRequest,
 	opts ...option.RequestOption,
-) (*sdk.UserResponse, error) {
+) (*insion.UserResponse, error) {
 	response, err := c.WithRawResponse.RetrieveAUser(
 		ctx,
 		request,
@@ -173,9 +174,9 @@ func (c *Client) RetrieveAUser(
 // Create an appeal for a suspended user. Appeals must be enabled for the organization.
 func (c *Client) CreateAnAppeal(
 	ctx context.Context,
-	request *sdk.PostAPIV1UsersUserIDCreateAppealRequest,
+	request *insion.PostAPIV1UsersUserIDCreateAppealRequest,
 	opts ...option.RequestOption,
-) (*sdk.CreateAppealResponse, error) {
+) (*insion.CreateAppealResponse, error) {
 	response, err := c.WithRawResponse.CreateAnAppeal(
 		ctx,
 		request,

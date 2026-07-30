@@ -4,11 +4,12 @@ package client
 
 import (
 	context "context"
-	sdk "github.com/insion-co/go"
+	http "net/http"
+
+	insion "github.com/insion-co/go"
 	core "github.com/insion-co/go/core"
 	internal "github.com/insion-co/go/internal"
 	option "github.com/insion-co/go/option"
-	http "net/http"
 )
 
 type RawClient struct {
@@ -33,9 +34,9 @@ func NewRawClient(options *core.RequestOptions) *RawClient {
 
 func (r *RawClient) ModerateARecord(
 	ctx context.Context,
-	request *sdk.ModerateRequest,
+	request *insion.ModerateRequest,
 	opts ...option.RequestOption,
-) (*core.Response[*sdk.ModerateResponse], error) {
+) (*core.Response[*insion.ModerateResponse], error) {
 	options := core.NewRequestOptions(opts...)
 	baseURL := internal.ResolveBaseURL(
 		options.BaseURL,
@@ -48,7 +49,7 @@ func (r *RawClient) ModerateARecord(
 		options.ToHeader(),
 	)
 	headers.Add("Content-Type", "application/json")
-	var response *sdk.ModerateResponse
+	var response *insion.ModerateResponse
 	raw, err := r.caller.Call(
 		ctx,
 		&internal.CallParams{
@@ -62,13 +63,13 @@ func (r *RawClient) ModerateARecord(
 			Client:          options.HTTPClient,
 			Request:         request,
 			Response:        &response,
-			ErrorDecoder:    internal.NewErrorDecoder(sdk.ErrorCodes),
+			ErrorDecoder:    internal.NewErrorDecoder(insion.ErrorCodes),
 		},
 	)
 	if err != nil {
 		return nil, err
 	}
-	return &core.Response[*sdk.ModerateResponse]{
+	return &core.Response[*insion.ModerateResponse]{
 		StatusCode: raw.StatusCode,
 		Header:     raw.Header,
 		Body:       response,
@@ -77,9 +78,9 @@ func (r *RawClient) ModerateARecord(
 
 func (r *RawClient) IngestARecord(
 	ctx context.Context,
-	request sdk.IngestRecordRequest,
+	request insion.IngestRecordRequest,
 	opts ...option.RequestOption,
-) (*core.Response[*sdk.IngestRecordResponse], error) {
+) (*core.Response[*insion.IngestRecordResponse], error) {
 	options := core.NewRequestOptions(opts...)
 	baseURL := internal.ResolveBaseURL(
 		options.BaseURL,
@@ -91,7 +92,7 @@ func (r *RawClient) IngestARecord(
 		r.options.ToHeader(),
 		options.ToHeader(),
 	)
-	var response *sdk.IngestRecordResponse
+	var response *insion.IngestRecordResponse
 	raw, err := r.caller.Call(
 		ctx,
 		&internal.CallParams{
@@ -105,13 +106,13 @@ func (r *RawClient) IngestARecord(
 			Client:          options.HTTPClient,
 			Request:         request,
 			Response:        &response,
-			ErrorDecoder:    internal.NewErrorDecoder(sdk.ErrorCodes),
+			ErrorDecoder:    internal.NewErrorDecoder(insion.ErrorCodes),
 		},
 	)
 	if err != nil {
 		return nil, err
 	}
-	return &core.Response[*sdk.IngestRecordResponse]{
+	return &core.Response[*insion.IngestRecordResponse]{
 		StatusCode: raw.StatusCode,
 		Header:     raw.Header,
 		Body:       response,
@@ -120,9 +121,9 @@ func (r *RawClient) IngestARecord(
 
 func (r *RawClient) DeleteARecord(
 	ctx context.Context,
-	request *sdk.DeleteAPIV1IngestRequest,
+	request *insion.DeleteAPIV1IngestRequest,
 	opts ...option.RequestOption,
-) (*core.Response[*sdk.SuccessResponse], error) {
+) (*core.Response[*insion.SuccessResponse], error) {
 	options := core.NewRequestOptions(opts...)
 	baseURL := internal.ResolveBaseURL(
 		options.BaseURL,
@@ -135,7 +136,7 @@ func (r *RawClient) DeleteARecord(
 		options.ToHeader(),
 	)
 	headers.Add("Content-Type", "application/json")
-	var response *sdk.SuccessResponse
+	var response *insion.SuccessResponse
 	raw, err := r.caller.Call(
 		ctx,
 		&internal.CallParams{
@@ -149,13 +150,13 @@ func (r *RawClient) DeleteARecord(
 			Client:          options.HTTPClient,
 			Request:         request,
 			Response:        &response,
-			ErrorDecoder:    internal.NewErrorDecoder(sdk.ErrorCodes),
+			ErrorDecoder:    internal.NewErrorDecoder(insion.ErrorCodes),
 		},
 	)
 	if err != nil {
 		return nil, err
 	}
-	return &core.Response[*sdk.SuccessResponse]{
+	return &core.Response[*insion.SuccessResponse]{
 		StatusCode: raw.StatusCode,
 		Header:     raw.Header,
 		Body:       response,
@@ -164,9 +165,9 @@ func (r *RawClient) DeleteARecord(
 
 func (r *RawClient) IngestAUser(
 	ctx context.Context,
-	request *sdk.UserInput,
+	request *insion.UserInput,
 	opts ...option.RequestOption,
-) (*core.Response[*sdk.IngestUserResponse], error) {
+) (*core.Response[*insion.IngestUserResponse], error) {
 	options := core.NewRequestOptions(opts...)
 	baseURL := internal.ResolveBaseURL(
 		options.BaseURL,
@@ -178,7 +179,7 @@ func (r *RawClient) IngestAUser(
 		r.options.ToHeader(),
 		options.ToHeader(),
 	)
-	var response *sdk.IngestUserResponse
+	var response *insion.IngestUserResponse
 	raw, err := r.caller.Call(
 		ctx,
 		&internal.CallParams{
@@ -192,13 +193,13 @@ func (r *RawClient) IngestAUser(
 			Client:          options.HTTPClient,
 			Request:         request,
 			Response:        &response,
-			ErrorDecoder:    internal.NewErrorDecoder(sdk.ErrorCodes),
+			ErrorDecoder:    internal.NewErrorDecoder(insion.ErrorCodes),
 		},
 	)
 	if err != nil {
 		return nil, err
 	}
-	return &core.Response[*sdk.IngestUserResponse]{
+	return &core.Response[*insion.IngestUserResponse]{
 		StatusCode: raw.StatusCode,
 		Header:     raw.Header,
 		Body:       response,
@@ -207,9 +208,9 @@ func (r *RawClient) IngestAUser(
 
 func (r *RawClient) ListRecords(
 	ctx context.Context,
-	request *sdk.GetAPIV1RecordsRequest,
+	request *insion.GetAPIV1RecordsRequest,
 	opts ...option.RequestOption,
-) (*core.Response[*sdk.ListRecordsResponse], error) {
+) (*core.Response[*insion.ListRecordsResponse], error) {
 	options := core.NewRequestOptions(opts...)
 	baseURL := internal.ResolveBaseURL(
 		options.BaseURL,
@@ -228,7 +229,7 @@ func (r *RawClient) ListRecords(
 		r.options.ToHeader(),
 		options.ToHeader(),
 	)
-	var response *sdk.ListRecordsResponse
+	var response *insion.ListRecordsResponse
 	raw, err := r.caller.Call(
 		ctx,
 		&internal.CallParams{
@@ -241,13 +242,13 @@ func (r *RawClient) ListRecords(
 			QueryParameters: options.QueryParameters,
 			Client:          options.HTTPClient,
 			Response:        &response,
-			ErrorDecoder:    internal.NewErrorDecoder(sdk.ErrorCodes),
+			ErrorDecoder:    internal.NewErrorDecoder(insion.ErrorCodes),
 		},
 	)
 	if err != nil {
 		return nil, err
 	}
-	return &core.Response[*sdk.ListRecordsResponse]{
+	return &core.Response[*insion.ListRecordsResponse]{
 		StatusCode: raw.StatusCode,
 		Header:     raw.Header,
 		Body:       response,
@@ -256,9 +257,9 @@ func (r *RawClient) ListRecords(
 
 func (r *RawClient) RetrieveARecord(
 	ctx context.Context,
-	request *sdk.GetAPIV1RecordsRecordIDRequest,
+	request *insion.GetAPIV1RecordsRecordIDRequest,
 	opts ...option.RequestOption,
-) (*core.Response[*sdk.RecordResponse], error) {
+) (*core.Response[*insion.RecordResponse], error) {
 	options := core.NewRequestOptions(opts...)
 	baseURL := internal.ResolveBaseURL(
 		options.BaseURL,
@@ -273,7 +274,7 @@ func (r *RawClient) RetrieveARecord(
 		r.options.ToHeader(),
 		options.ToHeader(),
 	)
-	var response *sdk.RecordResponse
+	var response *insion.RecordResponse
 	raw, err := r.caller.Call(
 		ctx,
 		&internal.CallParams{
@@ -286,13 +287,13 @@ func (r *RawClient) RetrieveARecord(
 			QueryParameters: options.QueryParameters,
 			Client:          options.HTTPClient,
 			Response:        &response,
-			ErrorDecoder:    internal.NewErrorDecoder(sdk.ErrorCodes),
+			ErrorDecoder:    internal.NewErrorDecoder(insion.ErrorCodes),
 		},
 	)
 	if err != nil {
 		return nil, err
 	}
-	return &core.Response[*sdk.RecordResponse]{
+	return &core.Response[*insion.RecordResponse]{
 		StatusCode: raw.StatusCode,
 		Header:     raw.Header,
 		Body:       response,
@@ -301,9 +302,9 @@ func (r *RawClient) RetrieveARecord(
 
 func (r *RawClient) ListUsers(
 	ctx context.Context,
-	request *sdk.GetAPIV1UsersRequest,
+	request *insion.GetAPIV1UsersRequest,
 	opts ...option.RequestOption,
-) (*core.Response[*sdk.ListUsersResponse], error) {
+) (*core.Response[*insion.ListUsersResponse], error) {
 	options := core.NewRequestOptions(opts...)
 	baseURL := internal.ResolveBaseURL(
 		options.BaseURL,
@@ -322,7 +323,7 @@ func (r *RawClient) ListUsers(
 		r.options.ToHeader(),
 		options.ToHeader(),
 	)
-	var response *sdk.ListUsersResponse
+	var response *insion.ListUsersResponse
 	raw, err := r.caller.Call(
 		ctx,
 		&internal.CallParams{
@@ -335,13 +336,13 @@ func (r *RawClient) ListUsers(
 			QueryParameters: options.QueryParameters,
 			Client:          options.HTTPClient,
 			Response:        &response,
-			ErrorDecoder:    internal.NewErrorDecoder(sdk.ErrorCodes),
+			ErrorDecoder:    internal.NewErrorDecoder(insion.ErrorCodes),
 		},
 	)
 	if err != nil {
 		return nil, err
 	}
-	return &core.Response[*sdk.ListUsersResponse]{
+	return &core.Response[*insion.ListUsersResponse]{
 		StatusCode: raw.StatusCode,
 		Header:     raw.Header,
 		Body:       response,
@@ -350,9 +351,9 @@ func (r *RawClient) ListUsers(
 
 func (r *RawClient) RetrieveAUser(
 	ctx context.Context,
-	request *sdk.GetAPIV1UsersUserIDRequest,
+	request *insion.GetAPIV1UsersUserIDRequest,
 	opts ...option.RequestOption,
-) (*core.Response[*sdk.UserResponse], error) {
+) (*core.Response[*insion.UserResponse], error) {
 	options := core.NewRequestOptions(opts...)
 	baseURL := internal.ResolveBaseURL(
 		options.BaseURL,
@@ -367,7 +368,7 @@ func (r *RawClient) RetrieveAUser(
 		r.options.ToHeader(),
 		options.ToHeader(),
 	)
-	var response *sdk.UserResponse
+	var response *insion.UserResponse
 	raw, err := r.caller.Call(
 		ctx,
 		&internal.CallParams{
@@ -380,13 +381,13 @@ func (r *RawClient) RetrieveAUser(
 			QueryParameters: options.QueryParameters,
 			Client:          options.HTTPClient,
 			Response:        &response,
-			ErrorDecoder:    internal.NewErrorDecoder(sdk.ErrorCodes),
+			ErrorDecoder:    internal.NewErrorDecoder(insion.ErrorCodes),
 		},
 	)
 	if err != nil {
 		return nil, err
 	}
-	return &core.Response[*sdk.UserResponse]{
+	return &core.Response[*insion.UserResponse]{
 		StatusCode: raw.StatusCode,
 		Header:     raw.Header,
 		Body:       response,
@@ -395,9 +396,9 @@ func (r *RawClient) RetrieveAUser(
 
 func (r *RawClient) CreateAnAppeal(
 	ctx context.Context,
-	request *sdk.PostAPIV1UsersUserIDCreateAppealRequest,
+	request *insion.PostAPIV1UsersUserIDCreateAppealRequest,
 	opts ...option.RequestOption,
-) (*core.Response[*sdk.CreateAppealResponse], error) {
+) (*core.Response[*insion.CreateAppealResponse], error) {
 	options := core.NewRequestOptions(opts...)
 	baseURL := internal.ResolveBaseURL(
 		options.BaseURL,
@@ -413,7 +414,7 @@ func (r *RawClient) CreateAnAppeal(
 		options.ToHeader(),
 	)
 	headers.Add("Content-Type", "application/json")
-	var response *sdk.CreateAppealResponse
+	var response *insion.CreateAppealResponse
 	raw, err := r.caller.Call(
 		ctx,
 		&internal.CallParams{
@@ -427,13 +428,13 @@ func (r *RawClient) CreateAnAppeal(
 			Client:          options.HTTPClient,
 			Request:         request,
 			Response:        &response,
-			ErrorDecoder:    internal.NewErrorDecoder(sdk.ErrorCodes),
+			ErrorDecoder:    internal.NewErrorDecoder(insion.ErrorCodes),
 		},
 	)
 	if err != nil {
 		return nil, err
 	}
-	return &core.Response[*sdk.CreateAppealResponse]{
+	return &core.Response[*insion.CreateAppealResponse]{
 		StatusCode: raw.StatusCode,
 		Header:     raw.Header,
 		Body:       response,
