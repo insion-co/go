@@ -2936,7 +2936,7 @@ func TestSettersRecord(t *testing.T) {
 
 	t.Run("SetName", func(t *testing.T) {
 		obj := &Record{}
-		var fernTestValueName string
+		var fernTestValueName *string
 		obj.SetName(fernTestValueName)
 		assert.Equal(t, fernTestValueName, obj.Name)
 		assert.NotNil(t, obj.explicitFields)
@@ -3108,11 +3108,21 @@ func TestGettersRecord(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &Record{}
-		var expected string
+		var expected *string
 		obj.Name = expected
 
 		// Act & Assert
 		assert.Equal(t, expected, obj.GetName(), "getter should return the property value")
+	})
+
+	t.Run("GetName_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &Record{}
+		obj.Name = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetName(), "getter should return nil when property is nil")
 	})
 
 	t.Run("GetName_NilReceiver", func(t *testing.T) {
@@ -3507,7 +3517,7 @@ func TestSettersMarkExplicitRecord(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &Record{}
-		var fernTestValueName string
+		var fernTestValueName *string
 
 		// Act
 		obj.SetName(fernTestValueName)

@@ -1750,10 +1750,11 @@ var (
 )
 
 type Record struct {
-	ID                         string                  `json:"id" url:"id"`
-	ClientID                   string                  `json:"clientId" url:"clientId"`
-	ClientURL                  *string                 `json:"clientUrl,omitempty" url:"clientUrl,omitempty"`
-	Name                       string                  `json:"name" url:"name"`
+	ID        string  `json:"id" url:"id"`
+	ClientID  string  `json:"clientId" url:"clientId"`
+	ClientURL *string `json:"clientUrl,omitempty" url:"clientUrl,omitempty"`
+	// Name or title of the record. Null when submitted using passthrough moderation.
+	Name                       *string                 `json:"name,omitempty" url:"name,omitempty"`
 	Entity                     string                  `json:"entity" url:"entity"`
 	Protected                  bool                    `json:"protected" url:"protected"`
 	Metadata                   *Metadata               `json:"metadata,omitempty" url:"metadata,omitempty"`
@@ -1794,9 +1795,9 @@ func (r *Record) GetClientURL() *string {
 	return r.ClientURL
 }
 
-func (r *Record) GetName() string {
+func (r *Record) GetName() *string {
 	if r == nil {
-		return ""
+		return nil
 	}
 	return r.Name
 }
@@ -1908,7 +1909,7 @@ func (r *Record) SetClientURL(clientURL *string) {
 
 // SetName sets the Name field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (r *Record) SetName(name string) {
+func (r *Record) SetName(name *string) {
 	r.Name = name
 	r.require(recordFieldName)
 }
