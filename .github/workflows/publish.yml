@@ -1,0 +1,54 @@
+name: Publish Go module
+
+on:
+  push:
+    tags:
+      - "v*.*.*"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v6
+
+      - name: Set up Go
+        uses: actions/setup-go@v6
+        with:
+          go-version-file: go.mod
+          cache: true
+
+      - name: Verify module path
+        shell: bash
+        run: |
+          module_path="$(go list -m)"
+          test "$module_path" = "github.com/insion-co/go"
+
+      - name: Prime the public Go module proxy
+        shell: bash
+        env:
+          MODULE_PATH: github.com/insion-co/go
+          MODULE_VERSION: ${{ github.ref_name }}
+        run: |
+          for attempt in {1..12}; do
+            if GOPROXY=https://proxy.golang.org \
+              go list -m -json "${MODULE_PATH}@${MODULE_VERSION}"; then
+              exit 0
+            fi
+
+            if (( attempt == 12 )); then
+              echo "The Go proxy did not discover ${MODULE_PATH}@${MODULE_VERSION}." >&2
+              exit 1
+            fi
+
+            echo "Version not visible yet; retrying in 10 seconds (${attempt}/12)."
+            sleep 10
+          done
