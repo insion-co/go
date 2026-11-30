@@ -27,18 +27,17 @@ Create or update a record and return its moderation result immediately.
 
 ```go
 request := &insion.ModerateRequest{
-        ClientID: "clientId",
-        Name: "name",
-        Entity: "entity",
-        Content: &insion.Content{
-            String: "content",
-        },
-    }
-client.ModerateARecord(
-        context.TODO(),
-        request,
-    )
+    ClientID: "clientId",
+    Name: "name",
+    Entity: "entity",
+    Content: &insion.Content{
+        String: "content",
+    },
 }
+client.ModerateARecord(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -93,18 +92,17 @@ Create or update a content record for asynchronous moderation. Results are deliv
 
 ```go
 request := &insion.RecordInput{
-        ClientID: "clientId",
-        Name: "name",
-        Entity: "entity",
-        Content: &insion.Content{
-            String: "content",
-        },
-    }
-client.IngestARecord(
-        context.TODO(),
-        request,
-    )
+    ClientID: "clientId",
+    Name: "name",
+    Entity: "entity",
+    Content: &insion.Content{
+        String: "content",
+    },
 }
+client.IngestARecord(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -159,13 +157,12 @@ Remove a record from the moderation system by its client ID.
 
 ```go
 request := &insion.DeleteAPIV1IngestRequest{
-        ClientID: "clientId",
-    }
-client.DeleteARecord(
-        context.TODO(),
-        request,
-    )
+    ClientID: "clientId",
 }
+client.DeleteARecord(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -220,13 +217,12 @@ Create or update a user without ingesting a record.
 
 ```go
 request := &insion.UserInput{
-        ClientID: "clientId",
-    }
-client.IngestAUser(
-        context.TODO(),
-        request,
-    )
+    ClientID: "clientId",
 }
+client.IngestAUser(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -282,10 +278,9 @@ List the records belonging to the authenticated organization.
 ```go
 request := &insion.GetAPIV1RecordsRequest{}
 client.ListRecords(
-        context.TODO(),
-        request,
-    )
-}
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -388,13 +383,12 @@ Retrieve one record by its Insion record ID.
 
 ```go
 request := &insion.GetAPIV1RecordsRecordIDRequest{
-        RecordID: "recordId",
-    }
-client.RetrieveARecord(
-        context.TODO(),
-        request,
-    )
+    RecordID: "recordId",
 }
+client.RetrieveARecord(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -450,10 +444,9 @@ List the users belonging to the authenticated organization.
 ```go
 request := &insion.GetAPIV1UsersRequest{}
 client.ListUsers(
-        context.TODO(),
-        request,
-    )
-}
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -556,13 +549,12 @@ Retrieve one user by its Insion user ID.
 
 ```go
 request := &insion.GetAPIV1UsersUserIDRequest{
-        UserID: "userId",
-    }
-client.RetrieveAUser(
-        context.TODO(),
-        request,
-    )
+    UserID: "userId",
 }
+client.RetrieveAUser(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>
@@ -617,14 +609,13 @@ Create an appeal for a suspended user. Appeals must be enabled for the organizat
 
 ```go
 request := &insion.PostAPIV1UsersUserIDCreateAppealRequest{
-        UserID: "userId",
-        Text: "text",
-    }
-client.CreateAnAppeal(
-        context.TODO(),
-        request,
-    )
+    UserID: "userId",
+    Text: "text",
 }
+client.CreateAnAppeal(
+    context.TODO(),
+    request,
+)
 ```
 </dd>
 </dl>

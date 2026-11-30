@@ -2047,6 +2047,380 @@ func (r *Record) String() string {
 }
 
 var (
+	recordCompliantWebhookEventFieldID        = big.NewInt(1 << 0)
+	recordCompliantWebhookEventFieldEventID   = big.NewInt(1 << 1)
+	recordCompliantWebhookEventFieldEvent     = big.NewInt(1 << 2)
+	recordCompliantWebhookEventFieldTimestamp = big.NewInt(1 << 3)
+	recordCompliantWebhookEventFieldPayload   = big.NewInt(1 << 4)
+	recordCompliantWebhookEventFieldTest      = big.NewInt(1 << 5)
+)
+
+type RecordCompliantWebhookEvent struct {
+	// ID of the moderation or user action that produced the event.
+	ID string `json:"id" url:"id"`
+	// Stable webhook ID for deduplication across deliveries.
+	EventID string                           `json:"eventId" url:"eventId"`
+	Event   RecordCompliantWebhookEventEvent `json:"event" url:"event"`
+	// Unix timestamp in milliseconds.
+	Timestamp string                `json:"timestamp" url:"timestamp"`
+	Payload   *WebhookRecordPayload `json:"payload" url:"payload"`
+	// True for a synthetic test event.
+	Test *bool `json:"test,omitempty" url:"test,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (r *RecordCompliantWebhookEvent) GetID() string {
+	if r == nil {
+		return ""
+	}
+	return r.ID
+}
+
+func (r *RecordCompliantWebhookEvent) GetEventID() string {
+	if r == nil {
+		return ""
+	}
+	return r.EventID
+}
+
+func (r *RecordCompliantWebhookEvent) GetEvent() RecordCompliantWebhookEventEvent {
+	if r == nil {
+		return ""
+	}
+	return r.Event
+}
+
+func (r *RecordCompliantWebhookEvent) GetTimestamp() string {
+	if r == nil {
+		return ""
+	}
+	return r.Timestamp
+}
+
+func (r *RecordCompliantWebhookEvent) GetPayload() *WebhookRecordPayload {
+	if r == nil {
+		return nil
+	}
+	return r.Payload
+}
+
+func (r *RecordCompliantWebhookEvent) GetTest() *bool {
+	if r == nil {
+		return nil
+	}
+	return r.Test
+}
+
+func (r *RecordCompliantWebhookEvent) GetExtraProperties() map[string]interface{} {
+	if r == nil {
+		return nil
+	}
+	return r.extraProperties
+}
+
+func (r *RecordCompliantWebhookEvent) require(field *big.Int) {
+	if r.explicitFields == nil {
+		r.explicitFields = big.NewInt(0)
+	}
+	r.explicitFields.Or(r.explicitFields, field)
+}
+
+// SetID sets the ID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RecordCompliantWebhookEvent) SetID(id string) {
+	r.ID = id
+	r.require(recordCompliantWebhookEventFieldID)
+}
+
+// SetEventID sets the EventID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RecordCompliantWebhookEvent) SetEventID(eventID string) {
+	r.EventID = eventID
+	r.require(recordCompliantWebhookEventFieldEventID)
+}
+
+// SetEvent sets the Event field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RecordCompliantWebhookEvent) SetEvent(event RecordCompliantWebhookEventEvent) {
+	r.Event = event
+	r.require(recordCompliantWebhookEventFieldEvent)
+}
+
+// SetTimestamp sets the Timestamp field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RecordCompliantWebhookEvent) SetTimestamp(timestamp string) {
+	r.Timestamp = timestamp
+	r.require(recordCompliantWebhookEventFieldTimestamp)
+}
+
+// SetPayload sets the Payload field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RecordCompliantWebhookEvent) SetPayload(payload *WebhookRecordPayload) {
+	r.Payload = payload
+	r.require(recordCompliantWebhookEventFieldPayload)
+}
+
+// SetTest sets the Test field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RecordCompliantWebhookEvent) SetTest(test *bool) {
+	r.Test = test
+	r.require(recordCompliantWebhookEventFieldTest)
+}
+
+func (r *RecordCompliantWebhookEvent) UnmarshalJSON(data []byte) error {
+	type unmarshaler RecordCompliantWebhookEvent
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*r = RecordCompliantWebhookEvent(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *r)
+	if err != nil {
+		return err
+	}
+	r.extraProperties = extraProperties
+	r.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (r *RecordCompliantWebhookEvent) MarshalJSON() ([]byte, error) {
+	type embed RecordCompliantWebhookEvent
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*r),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, r.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (r *RecordCompliantWebhookEvent) String() string {
+	if r == nil {
+		return "<nil>"
+	}
+	if len(r.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(r.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(r); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", r)
+}
+
+type RecordCompliantWebhookEventEvent string
+
+const (
+	RecordCompliantWebhookEventEventRecordCompliant RecordCompliantWebhookEventEvent = "record.compliant"
+)
+
+func NewRecordCompliantWebhookEventEventFromString(s string) (RecordCompliantWebhookEventEvent, error) {
+	switch s {
+	case "record.compliant":
+		return RecordCompliantWebhookEventEventRecordCompliant, nil
+	}
+	var t RecordCompliantWebhookEventEvent
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (r RecordCompliantWebhookEventEvent) Ptr() *RecordCompliantWebhookEventEvent {
+	return &r
+}
+
+var (
+	recordFlaggedWebhookEventFieldID        = big.NewInt(1 << 0)
+	recordFlaggedWebhookEventFieldEventID   = big.NewInt(1 << 1)
+	recordFlaggedWebhookEventFieldEvent     = big.NewInt(1 << 2)
+	recordFlaggedWebhookEventFieldTimestamp = big.NewInt(1 << 3)
+	recordFlaggedWebhookEventFieldPayload   = big.NewInt(1 << 4)
+	recordFlaggedWebhookEventFieldTest      = big.NewInt(1 << 5)
+)
+
+type RecordFlaggedWebhookEvent struct {
+	// ID of the moderation or user action that produced the event.
+	ID string `json:"id" url:"id"`
+	// Stable webhook ID for deduplication across deliveries.
+	EventID string                         `json:"eventId" url:"eventId"`
+	Event   RecordFlaggedWebhookEventEvent `json:"event" url:"event"`
+	// Unix timestamp in milliseconds.
+	Timestamp string                `json:"timestamp" url:"timestamp"`
+	Payload   *WebhookRecordPayload `json:"payload" url:"payload"`
+	// True for a synthetic test event.
+	Test *bool `json:"test,omitempty" url:"test,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (r *RecordFlaggedWebhookEvent) GetID() string {
+	if r == nil {
+		return ""
+	}
+	return r.ID
+}
+
+func (r *RecordFlaggedWebhookEvent) GetEventID() string {
+	if r == nil {
+		return ""
+	}
+	return r.EventID
+}
+
+func (r *RecordFlaggedWebhookEvent) GetEvent() RecordFlaggedWebhookEventEvent {
+	if r == nil {
+		return ""
+	}
+	return r.Event
+}
+
+func (r *RecordFlaggedWebhookEvent) GetTimestamp() string {
+	if r == nil {
+		return ""
+	}
+	return r.Timestamp
+}
+
+func (r *RecordFlaggedWebhookEvent) GetPayload() *WebhookRecordPayload {
+	if r == nil {
+		return nil
+	}
+	return r.Payload
+}
+
+func (r *RecordFlaggedWebhookEvent) GetTest() *bool {
+	if r == nil {
+		return nil
+	}
+	return r.Test
+}
+
+func (r *RecordFlaggedWebhookEvent) GetExtraProperties() map[string]interface{} {
+	if r == nil {
+		return nil
+	}
+	return r.extraProperties
+}
+
+func (r *RecordFlaggedWebhookEvent) require(field *big.Int) {
+	if r.explicitFields == nil {
+		r.explicitFields = big.NewInt(0)
+	}
+	r.explicitFields.Or(r.explicitFields, field)
+}
+
+// SetID sets the ID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RecordFlaggedWebhookEvent) SetID(id string) {
+	r.ID = id
+	r.require(recordFlaggedWebhookEventFieldID)
+}
+
+// SetEventID sets the EventID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RecordFlaggedWebhookEvent) SetEventID(eventID string) {
+	r.EventID = eventID
+	r.require(recordFlaggedWebhookEventFieldEventID)
+}
+
+// SetEvent sets the Event field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RecordFlaggedWebhookEvent) SetEvent(event RecordFlaggedWebhookEventEvent) {
+	r.Event = event
+	r.require(recordFlaggedWebhookEventFieldEvent)
+}
+
+// SetTimestamp sets the Timestamp field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RecordFlaggedWebhookEvent) SetTimestamp(timestamp string) {
+	r.Timestamp = timestamp
+	r.require(recordFlaggedWebhookEventFieldTimestamp)
+}
+
+// SetPayload sets the Payload field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RecordFlaggedWebhookEvent) SetPayload(payload *WebhookRecordPayload) {
+	r.Payload = payload
+	r.require(recordFlaggedWebhookEventFieldPayload)
+}
+
+// SetTest sets the Test field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RecordFlaggedWebhookEvent) SetTest(test *bool) {
+	r.Test = test
+	r.require(recordFlaggedWebhookEventFieldTest)
+}
+
+func (r *RecordFlaggedWebhookEvent) UnmarshalJSON(data []byte) error {
+	type unmarshaler RecordFlaggedWebhookEvent
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*r = RecordFlaggedWebhookEvent(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *r)
+	if err != nil {
+		return err
+	}
+	r.extraProperties = extraProperties
+	r.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (r *RecordFlaggedWebhookEvent) MarshalJSON() ([]byte, error) {
+	type embed RecordFlaggedWebhookEvent
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*r),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, r.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (r *RecordFlaggedWebhookEvent) String() string {
+	if r == nil {
+		return "<nil>"
+	}
+	if len(r.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(r.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(r); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", r)
+}
+
+type RecordFlaggedWebhookEventEvent string
+
+const (
+	RecordFlaggedWebhookEventEventRecordFlagged RecordFlaggedWebhookEventEvent = "record.flagged"
+)
+
+func NewRecordFlaggedWebhookEventEventFromString(s string) (RecordFlaggedWebhookEventEvent, error) {
+	switch s {
+	case "record.flagged":
+		return RecordFlaggedWebhookEventEventRecordFlagged, nil
+	}
+	var t RecordFlaggedWebhookEventEvent
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (r RecordFlaggedWebhookEventEvent) Ptr() *RecordFlaggedWebhookEventEvent {
+	return &r
+}
+
+var (
 	recordInputFieldClientID  = big.NewInt(1 << 0)
 	recordInputFieldClientURL = big.NewInt(1 << 1)
 	recordInputFieldName      = big.NewInt(1 << 2)
@@ -2738,6 +3112,380 @@ func (u UserActionStatus) Ptr() *UserActionStatus {
 }
 
 var (
+	userBannedWebhookEventFieldID        = big.NewInt(1 << 0)
+	userBannedWebhookEventFieldEventID   = big.NewInt(1 << 1)
+	userBannedWebhookEventFieldEvent     = big.NewInt(1 << 2)
+	userBannedWebhookEventFieldTimestamp = big.NewInt(1 << 3)
+	userBannedWebhookEventFieldPayload   = big.NewInt(1 << 4)
+	userBannedWebhookEventFieldTest      = big.NewInt(1 << 5)
+)
+
+type UserBannedWebhookEvent struct {
+	// ID of the moderation or user action that produced the event.
+	ID string `json:"id" url:"id"`
+	// Stable webhook ID for deduplication across deliveries.
+	EventID string                      `json:"eventId" url:"eventId"`
+	Event   UserBannedWebhookEventEvent `json:"event" url:"event"`
+	// Unix timestamp in milliseconds.
+	Timestamp string              `json:"timestamp" url:"timestamp"`
+	Payload   *WebhookUserPayload `json:"payload" url:"payload"`
+	// True for a synthetic test event.
+	Test *bool `json:"test,omitempty" url:"test,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (u *UserBannedWebhookEvent) GetID() string {
+	if u == nil {
+		return ""
+	}
+	return u.ID
+}
+
+func (u *UserBannedWebhookEvent) GetEventID() string {
+	if u == nil {
+		return ""
+	}
+	return u.EventID
+}
+
+func (u *UserBannedWebhookEvent) GetEvent() UserBannedWebhookEventEvent {
+	if u == nil {
+		return ""
+	}
+	return u.Event
+}
+
+func (u *UserBannedWebhookEvent) GetTimestamp() string {
+	if u == nil {
+		return ""
+	}
+	return u.Timestamp
+}
+
+func (u *UserBannedWebhookEvent) GetPayload() *WebhookUserPayload {
+	if u == nil {
+		return nil
+	}
+	return u.Payload
+}
+
+func (u *UserBannedWebhookEvent) GetTest() *bool {
+	if u == nil {
+		return nil
+	}
+	return u.Test
+}
+
+func (u *UserBannedWebhookEvent) GetExtraProperties() map[string]interface{} {
+	if u == nil {
+		return nil
+	}
+	return u.extraProperties
+}
+
+func (u *UserBannedWebhookEvent) require(field *big.Int) {
+	if u.explicitFields == nil {
+		u.explicitFields = big.NewInt(0)
+	}
+	u.explicitFields.Or(u.explicitFields, field)
+}
+
+// SetID sets the ID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UserBannedWebhookEvent) SetID(id string) {
+	u.ID = id
+	u.require(userBannedWebhookEventFieldID)
+}
+
+// SetEventID sets the EventID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UserBannedWebhookEvent) SetEventID(eventID string) {
+	u.EventID = eventID
+	u.require(userBannedWebhookEventFieldEventID)
+}
+
+// SetEvent sets the Event field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UserBannedWebhookEvent) SetEvent(event UserBannedWebhookEventEvent) {
+	u.Event = event
+	u.require(userBannedWebhookEventFieldEvent)
+}
+
+// SetTimestamp sets the Timestamp field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UserBannedWebhookEvent) SetTimestamp(timestamp string) {
+	u.Timestamp = timestamp
+	u.require(userBannedWebhookEventFieldTimestamp)
+}
+
+// SetPayload sets the Payload field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UserBannedWebhookEvent) SetPayload(payload *WebhookUserPayload) {
+	u.Payload = payload
+	u.require(userBannedWebhookEventFieldPayload)
+}
+
+// SetTest sets the Test field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UserBannedWebhookEvent) SetTest(test *bool) {
+	u.Test = test
+	u.require(userBannedWebhookEventFieldTest)
+}
+
+func (u *UserBannedWebhookEvent) UnmarshalJSON(data []byte) error {
+	type unmarshaler UserBannedWebhookEvent
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*u = UserBannedWebhookEvent(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *u)
+	if err != nil {
+		return err
+	}
+	u.extraProperties = extraProperties
+	u.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (u *UserBannedWebhookEvent) MarshalJSON() ([]byte, error) {
+	type embed UserBannedWebhookEvent
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*u),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, u.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (u *UserBannedWebhookEvent) String() string {
+	if u == nil {
+		return "<nil>"
+	}
+	if len(u.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(u.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(u); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", u)
+}
+
+type UserBannedWebhookEventEvent string
+
+const (
+	UserBannedWebhookEventEventUserBanned UserBannedWebhookEventEvent = "user.banned"
+)
+
+func NewUserBannedWebhookEventEventFromString(s string) (UserBannedWebhookEventEvent, error) {
+	switch s {
+	case "user.banned":
+		return UserBannedWebhookEventEventUserBanned, nil
+	}
+	var t UserBannedWebhookEventEvent
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (u UserBannedWebhookEventEvent) Ptr() *UserBannedWebhookEventEvent {
+	return &u
+}
+
+var (
+	userCompliantWebhookEventFieldID        = big.NewInt(1 << 0)
+	userCompliantWebhookEventFieldEventID   = big.NewInt(1 << 1)
+	userCompliantWebhookEventFieldEvent     = big.NewInt(1 << 2)
+	userCompliantWebhookEventFieldTimestamp = big.NewInt(1 << 3)
+	userCompliantWebhookEventFieldPayload   = big.NewInt(1 << 4)
+	userCompliantWebhookEventFieldTest      = big.NewInt(1 << 5)
+)
+
+type UserCompliantWebhookEvent struct {
+	// ID of the moderation or user action that produced the event.
+	ID string `json:"id" url:"id"`
+	// Stable webhook ID for deduplication across deliveries.
+	EventID string                         `json:"eventId" url:"eventId"`
+	Event   UserCompliantWebhookEventEvent `json:"event" url:"event"`
+	// Unix timestamp in milliseconds.
+	Timestamp string              `json:"timestamp" url:"timestamp"`
+	Payload   *WebhookUserPayload `json:"payload" url:"payload"`
+	// True for a synthetic test event.
+	Test *bool `json:"test,omitempty" url:"test,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (u *UserCompliantWebhookEvent) GetID() string {
+	if u == nil {
+		return ""
+	}
+	return u.ID
+}
+
+func (u *UserCompliantWebhookEvent) GetEventID() string {
+	if u == nil {
+		return ""
+	}
+	return u.EventID
+}
+
+func (u *UserCompliantWebhookEvent) GetEvent() UserCompliantWebhookEventEvent {
+	if u == nil {
+		return ""
+	}
+	return u.Event
+}
+
+func (u *UserCompliantWebhookEvent) GetTimestamp() string {
+	if u == nil {
+		return ""
+	}
+	return u.Timestamp
+}
+
+func (u *UserCompliantWebhookEvent) GetPayload() *WebhookUserPayload {
+	if u == nil {
+		return nil
+	}
+	return u.Payload
+}
+
+func (u *UserCompliantWebhookEvent) GetTest() *bool {
+	if u == nil {
+		return nil
+	}
+	return u.Test
+}
+
+func (u *UserCompliantWebhookEvent) GetExtraProperties() map[string]interface{} {
+	if u == nil {
+		return nil
+	}
+	return u.extraProperties
+}
+
+func (u *UserCompliantWebhookEvent) require(field *big.Int) {
+	if u.explicitFields == nil {
+		u.explicitFields = big.NewInt(0)
+	}
+	u.explicitFields.Or(u.explicitFields, field)
+}
+
+// SetID sets the ID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UserCompliantWebhookEvent) SetID(id string) {
+	u.ID = id
+	u.require(userCompliantWebhookEventFieldID)
+}
+
+// SetEventID sets the EventID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UserCompliantWebhookEvent) SetEventID(eventID string) {
+	u.EventID = eventID
+	u.require(userCompliantWebhookEventFieldEventID)
+}
+
+// SetEvent sets the Event field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UserCompliantWebhookEvent) SetEvent(event UserCompliantWebhookEventEvent) {
+	u.Event = event
+	u.require(userCompliantWebhookEventFieldEvent)
+}
+
+// SetTimestamp sets the Timestamp field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UserCompliantWebhookEvent) SetTimestamp(timestamp string) {
+	u.Timestamp = timestamp
+	u.require(userCompliantWebhookEventFieldTimestamp)
+}
+
+// SetPayload sets the Payload field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UserCompliantWebhookEvent) SetPayload(payload *WebhookUserPayload) {
+	u.Payload = payload
+	u.require(userCompliantWebhookEventFieldPayload)
+}
+
+// SetTest sets the Test field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UserCompliantWebhookEvent) SetTest(test *bool) {
+	u.Test = test
+	u.require(userCompliantWebhookEventFieldTest)
+}
+
+func (u *UserCompliantWebhookEvent) UnmarshalJSON(data []byte) error {
+	type unmarshaler UserCompliantWebhookEvent
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*u = UserCompliantWebhookEvent(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *u)
+	if err != nil {
+		return err
+	}
+	u.extraProperties = extraProperties
+	u.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (u *UserCompliantWebhookEvent) MarshalJSON() ([]byte, error) {
+	type embed UserCompliantWebhookEvent
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*u),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, u.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (u *UserCompliantWebhookEvent) String() string {
+	if u == nil {
+		return "<nil>"
+	}
+	if len(u.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(u.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(u); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", u)
+}
+
+type UserCompliantWebhookEventEvent string
+
+const (
+	UserCompliantWebhookEventEventUserCompliant UserCompliantWebhookEventEvent = "user.compliant"
+)
+
+func NewUserCompliantWebhookEventEventFromString(s string) (UserCompliantWebhookEventEvent, error) {
+	switch s {
+	case "user.compliant":
+		return UserCompliantWebhookEventEventUserCompliant, nil
+	}
+	var t UserCompliantWebhookEventEvent
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (u UserCompliantWebhookEventEvent) Ptr() *UserCompliantWebhookEventEvent {
+	return &u
+}
+
+var (
 	userInputFieldClientID        = big.NewInt(1 << 0)
 	userInputFieldClientURL       = big.NewInt(1 << 1)
 	userInputFieldStripeAccountID = big.NewInt(1 << 2)
@@ -3022,4 +3770,886 @@ func (u *UserResponse) String() string {
 		return value
 	}
 	return fmt.Sprintf("%#v", u)
+}
+
+var (
+	userSuspendedWebhookEventFieldID        = big.NewInt(1 << 0)
+	userSuspendedWebhookEventFieldEventID   = big.NewInt(1 << 1)
+	userSuspendedWebhookEventFieldEvent     = big.NewInt(1 << 2)
+	userSuspendedWebhookEventFieldTimestamp = big.NewInt(1 << 3)
+	userSuspendedWebhookEventFieldPayload   = big.NewInt(1 << 4)
+	userSuspendedWebhookEventFieldTest      = big.NewInt(1 << 5)
+)
+
+type UserSuspendedWebhookEvent struct {
+	// ID of the moderation or user action that produced the event.
+	ID string `json:"id" url:"id"`
+	// Stable webhook ID for deduplication across deliveries.
+	EventID string                         `json:"eventId" url:"eventId"`
+	Event   UserSuspendedWebhookEventEvent `json:"event" url:"event"`
+	// Unix timestamp in milliseconds.
+	Timestamp string              `json:"timestamp" url:"timestamp"`
+	Payload   *WebhookUserPayload `json:"payload" url:"payload"`
+	// True for a synthetic test event.
+	Test *bool `json:"test,omitempty" url:"test,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (u *UserSuspendedWebhookEvent) GetID() string {
+	if u == nil {
+		return ""
+	}
+	return u.ID
+}
+
+func (u *UserSuspendedWebhookEvent) GetEventID() string {
+	if u == nil {
+		return ""
+	}
+	return u.EventID
+}
+
+func (u *UserSuspendedWebhookEvent) GetEvent() UserSuspendedWebhookEventEvent {
+	if u == nil {
+		return ""
+	}
+	return u.Event
+}
+
+func (u *UserSuspendedWebhookEvent) GetTimestamp() string {
+	if u == nil {
+		return ""
+	}
+	return u.Timestamp
+}
+
+func (u *UserSuspendedWebhookEvent) GetPayload() *WebhookUserPayload {
+	if u == nil {
+		return nil
+	}
+	return u.Payload
+}
+
+func (u *UserSuspendedWebhookEvent) GetTest() *bool {
+	if u == nil {
+		return nil
+	}
+	return u.Test
+}
+
+func (u *UserSuspendedWebhookEvent) GetExtraProperties() map[string]interface{} {
+	if u == nil {
+		return nil
+	}
+	return u.extraProperties
+}
+
+func (u *UserSuspendedWebhookEvent) require(field *big.Int) {
+	if u.explicitFields == nil {
+		u.explicitFields = big.NewInt(0)
+	}
+	u.explicitFields.Or(u.explicitFields, field)
+}
+
+// SetID sets the ID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UserSuspendedWebhookEvent) SetID(id string) {
+	u.ID = id
+	u.require(userSuspendedWebhookEventFieldID)
+}
+
+// SetEventID sets the EventID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UserSuspendedWebhookEvent) SetEventID(eventID string) {
+	u.EventID = eventID
+	u.require(userSuspendedWebhookEventFieldEventID)
+}
+
+// SetEvent sets the Event field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UserSuspendedWebhookEvent) SetEvent(event UserSuspendedWebhookEventEvent) {
+	u.Event = event
+	u.require(userSuspendedWebhookEventFieldEvent)
+}
+
+// SetTimestamp sets the Timestamp field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UserSuspendedWebhookEvent) SetTimestamp(timestamp string) {
+	u.Timestamp = timestamp
+	u.require(userSuspendedWebhookEventFieldTimestamp)
+}
+
+// SetPayload sets the Payload field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UserSuspendedWebhookEvent) SetPayload(payload *WebhookUserPayload) {
+	u.Payload = payload
+	u.require(userSuspendedWebhookEventFieldPayload)
+}
+
+// SetTest sets the Test field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UserSuspendedWebhookEvent) SetTest(test *bool) {
+	u.Test = test
+	u.require(userSuspendedWebhookEventFieldTest)
+}
+
+func (u *UserSuspendedWebhookEvent) UnmarshalJSON(data []byte) error {
+	type unmarshaler UserSuspendedWebhookEvent
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*u = UserSuspendedWebhookEvent(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *u)
+	if err != nil {
+		return err
+	}
+	u.extraProperties = extraProperties
+	u.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (u *UserSuspendedWebhookEvent) MarshalJSON() ([]byte, error) {
+	type embed UserSuspendedWebhookEvent
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*u),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, u.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (u *UserSuspendedWebhookEvent) String() string {
+	if u == nil {
+		return "<nil>"
+	}
+	if len(u.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(u.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(u); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", u)
+}
+
+type UserSuspendedWebhookEventEvent string
+
+const (
+	UserSuspendedWebhookEventEventUserSuspended UserSuspendedWebhookEventEvent = "user.suspended"
+)
+
+func NewUserSuspendedWebhookEventEventFromString(s string) (UserSuspendedWebhookEventEvent, error) {
+	switch s {
+	case "user.suspended":
+		return UserSuspendedWebhookEventEventUserSuspended, nil
+	}
+	var t UserSuspendedWebhookEventEvent
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (u UserSuspendedWebhookEventEvent) Ptr() *UserSuspendedWebhookEventEvent {
+	return &u
+}
+
+var (
+	webhookRecordPayloadFieldID               = big.NewInt(1 << 0)
+	webhookRecordPayloadFieldClientID         = big.NewInt(1 << 1)
+	webhookRecordPayloadFieldClientURL        = big.NewInt(1 << 2)
+	webhookRecordPayloadFieldProtected        = big.NewInt(1 << 3)
+	webhookRecordPayloadFieldMetadata         = big.NewInt(1 << 4)
+	webhookRecordPayloadFieldName             = big.NewInt(1 << 5)
+	webhookRecordPayloadFieldEntity           = big.NewInt(1 << 6)
+	webhookRecordPayloadFieldStatus           = big.NewInt(1 << 7)
+	webhookRecordPayloadFieldStatusUpdatedAt  = big.NewInt(1 << 8)
+	webhookRecordPayloadFieldStatusUpdatedVia = big.NewInt(1 << 9)
+	webhookRecordPayloadFieldUser             = big.NewInt(1 << 10)
+)
+
+type WebhookRecordPayload struct {
+	ID        string                     `json:"id" url:"id"`
+	ClientID  string                     `json:"clientId" url:"clientId"`
+	ClientURL *string                    `json:"clientUrl,omitempty" url:"clientUrl,omitempty"`
+	Protected bool                       `json:"protected" url:"protected"`
+	Metadata  *Metadata                  `json:"metadata,omitempty" url:"metadata,omitempty"`
+	Name      *string                    `json:"name,omitempty" url:"name,omitempty"`
+	Entity    string                     `json:"entity" url:"entity"`
+	Status    WebhookRecordPayloadStatus `json:"status" url:"status"`
+	// Unix timestamp in milliseconds.
+	StatusUpdatedAt  string             `json:"statusUpdatedAt" url:"statusUpdatedAt"`
+	StatusUpdatedVia string             `json:"statusUpdatedVia" url:"statusUpdatedVia"`
+	User             *WebhookRecordUser `json:"user,omitempty" url:"user,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (w *WebhookRecordPayload) GetID() string {
+	if w == nil {
+		return ""
+	}
+	return w.ID
+}
+
+func (w *WebhookRecordPayload) GetClientID() string {
+	if w == nil {
+		return ""
+	}
+	return w.ClientID
+}
+
+func (w *WebhookRecordPayload) GetClientURL() *string {
+	if w == nil {
+		return nil
+	}
+	return w.ClientURL
+}
+
+func (w *WebhookRecordPayload) GetProtected() bool {
+	if w == nil {
+		return false
+	}
+	return w.Protected
+}
+
+func (w *WebhookRecordPayload) GetMetadata() *Metadata {
+	if w == nil {
+		return nil
+	}
+	return w.Metadata
+}
+
+func (w *WebhookRecordPayload) GetName() *string {
+	if w == nil {
+		return nil
+	}
+	return w.Name
+}
+
+func (w *WebhookRecordPayload) GetEntity() string {
+	if w == nil {
+		return ""
+	}
+	return w.Entity
+}
+
+func (w *WebhookRecordPayload) GetStatus() WebhookRecordPayloadStatus {
+	if w == nil {
+		return ""
+	}
+	return w.Status
+}
+
+func (w *WebhookRecordPayload) GetStatusUpdatedAt() string {
+	if w == nil {
+		return ""
+	}
+	return w.StatusUpdatedAt
+}
+
+func (w *WebhookRecordPayload) GetStatusUpdatedVia() string {
+	if w == nil {
+		return ""
+	}
+	return w.StatusUpdatedVia
+}
+
+func (w *WebhookRecordPayload) GetUser() *WebhookRecordUser {
+	if w == nil {
+		return nil
+	}
+	return w.User
+}
+
+func (w *WebhookRecordPayload) GetExtraProperties() map[string]interface{} {
+	if w == nil {
+		return nil
+	}
+	return w.extraProperties
+}
+
+func (w *WebhookRecordPayload) require(field *big.Int) {
+	if w.explicitFields == nil {
+		w.explicitFields = big.NewInt(0)
+	}
+	w.explicitFields.Or(w.explicitFields, field)
+}
+
+// SetID sets the ID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (w *WebhookRecordPayload) SetID(id string) {
+	w.ID = id
+	w.require(webhookRecordPayloadFieldID)
+}
+
+// SetClientID sets the ClientID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (w *WebhookRecordPayload) SetClientID(clientID string) {
+	w.ClientID = clientID
+	w.require(webhookRecordPayloadFieldClientID)
+}
+
+// SetClientURL sets the ClientURL field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (w *WebhookRecordPayload) SetClientURL(clientURL *string) {
+	w.ClientURL = clientURL
+	w.require(webhookRecordPayloadFieldClientURL)
+}
+
+// SetProtected sets the Protected field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (w *WebhookRecordPayload) SetProtected(protected bool) {
+	w.Protected = protected
+	w.require(webhookRecordPayloadFieldProtected)
+}
+
+// SetMetadata sets the Metadata field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (w *WebhookRecordPayload) SetMetadata(metadata *Metadata) {
+	w.Metadata = metadata
+	w.require(webhookRecordPayloadFieldMetadata)
+}
+
+// SetName sets the Name field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (w *WebhookRecordPayload) SetName(name *string) {
+	w.Name = name
+	w.require(webhookRecordPayloadFieldName)
+}
+
+// SetEntity sets the Entity field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (w *WebhookRecordPayload) SetEntity(entity string) {
+	w.Entity = entity
+	w.require(webhookRecordPayloadFieldEntity)
+}
+
+// SetStatus sets the Status field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (w *WebhookRecordPayload) SetStatus(status WebhookRecordPayloadStatus) {
+	w.Status = status
+	w.require(webhookRecordPayloadFieldStatus)
+}
+
+// SetStatusUpdatedAt sets the StatusUpdatedAt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (w *WebhookRecordPayload) SetStatusUpdatedAt(statusUpdatedAt string) {
+	w.StatusUpdatedAt = statusUpdatedAt
+	w.require(webhookRecordPayloadFieldStatusUpdatedAt)
+}
+
+// SetStatusUpdatedVia sets the StatusUpdatedVia field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (w *WebhookRecordPayload) SetStatusUpdatedVia(statusUpdatedVia string) {
+	w.StatusUpdatedVia = statusUpdatedVia
+	w.require(webhookRecordPayloadFieldStatusUpdatedVia)
+}
+
+// SetUser sets the User field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (w *WebhookRecordPayload) SetUser(user *WebhookRecordUser) {
+	w.User = user
+	w.require(webhookRecordPayloadFieldUser)
+}
+
+func (w *WebhookRecordPayload) UnmarshalJSON(data []byte) error {
+	type unmarshaler WebhookRecordPayload
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*w = WebhookRecordPayload(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *w)
+	if err != nil {
+		return err
+	}
+	w.extraProperties = extraProperties
+	w.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (w *WebhookRecordPayload) MarshalJSON() ([]byte, error) {
+	type embed WebhookRecordPayload
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*w),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, w.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (w *WebhookRecordPayload) String() string {
+	if w == nil {
+		return "<nil>"
+	}
+	if len(w.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(w.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(w); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", w)
+}
+
+type WebhookRecordPayloadStatus string
+
+const (
+	WebhookRecordPayloadStatusFlagged   WebhookRecordPayloadStatus = "Flagged"
+	WebhookRecordPayloadStatusCompliant WebhookRecordPayloadStatus = "Compliant"
+)
+
+func NewWebhookRecordPayloadStatusFromString(s string) (WebhookRecordPayloadStatus, error) {
+	switch s {
+	case "Flagged":
+		return WebhookRecordPayloadStatusFlagged, nil
+	case "Compliant":
+		return WebhookRecordPayloadStatusCompliant, nil
+	}
+	var t WebhookRecordPayloadStatus
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (w WebhookRecordPayloadStatus) Ptr() *WebhookRecordPayloadStatus {
+	return &w
+}
+
+var (
+	webhookRecordUserFieldID              = big.NewInt(1 << 0)
+	webhookRecordUserFieldClientID        = big.NewInt(1 << 1)
+	webhookRecordUserFieldClientURL       = big.NewInt(1 << 2)
+	webhookRecordUserFieldProtected       = big.NewInt(1 << 3)
+	webhookRecordUserFieldMetadata        = big.NewInt(1 << 4)
+	webhookRecordUserFieldStatus          = big.NewInt(1 << 5)
+	webhookRecordUserFieldStatusUpdatedAt = big.NewInt(1 << 6)
+)
+
+type WebhookRecordUser struct {
+	ID        string                   `json:"id" url:"id"`
+	ClientID  string                   `json:"clientId" url:"clientId"`
+	ClientURL *string                  `json:"clientUrl,omitempty" url:"clientUrl,omitempty"`
+	Protected bool                     `json:"protected" url:"protected"`
+	Metadata  *Metadata                `json:"metadata,omitempty" url:"metadata,omitempty"`
+	Status    *WebhookRecordUserStatus `json:"status,omitempty" url:"status,omitempty"`
+	// Unix timestamp in milliseconds.
+	StatusUpdatedAt *string `json:"statusUpdatedAt,omitempty" url:"statusUpdatedAt,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (w *WebhookRecordUser) GetID() string {
+	if w == nil {
+		return ""
+	}
+	return w.ID
+}
+
+func (w *WebhookRecordUser) GetClientID() string {
+	if w == nil {
+		return ""
+	}
+	return w.ClientID
+}
+
+func (w *WebhookRecordUser) GetClientURL() *string {
+	if w == nil {
+		return nil
+	}
+	return w.ClientURL
+}
+
+func (w *WebhookRecordUser) GetProtected() bool {
+	if w == nil {
+		return false
+	}
+	return w.Protected
+}
+
+func (w *WebhookRecordUser) GetMetadata() *Metadata {
+	if w == nil {
+		return nil
+	}
+	return w.Metadata
+}
+
+func (w *WebhookRecordUser) GetStatus() *WebhookRecordUserStatus {
+	if w == nil {
+		return nil
+	}
+	return w.Status
+}
+
+func (w *WebhookRecordUser) GetStatusUpdatedAt() *string {
+	if w == nil {
+		return nil
+	}
+	return w.StatusUpdatedAt
+}
+
+func (w *WebhookRecordUser) GetExtraProperties() map[string]interface{} {
+	if w == nil {
+		return nil
+	}
+	return w.extraProperties
+}
+
+func (w *WebhookRecordUser) require(field *big.Int) {
+	if w.explicitFields == nil {
+		w.explicitFields = big.NewInt(0)
+	}
+	w.explicitFields.Or(w.explicitFields, field)
+}
+
+// SetID sets the ID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (w *WebhookRecordUser) SetID(id string) {
+	w.ID = id
+	w.require(webhookRecordUserFieldID)
+}
+
+// SetClientID sets the ClientID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (w *WebhookRecordUser) SetClientID(clientID string) {
+	w.ClientID = clientID
+	w.require(webhookRecordUserFieldClientID)
+}
+
+// SetClientURL sets the ClientURL field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (w *WebhookRecordUser) SetClientURL(clientURL *string) {
+	w.ClientURL = clientURL
+	w.require(webhookRecordUserFieldClientURL)
+}
+
+// SetProtected sets the Protected field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (w *WebhookRecordUser) SetProtected(protected bool) {
+	w.Protected = protected
+	w.require(webhookRecordUserFieldProtected)
+}
+
+// SetMetadata sets the Metadata field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (w *WebhookRecordUser) SetMetadata(metadata *Metadata) {
+	w.Metadata = metadata
+	w.require(webhookRecordUserFieldMetadata)
+}
+
+// SetStatus sets the Status field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (w *WebhookRecordUser) SetStatus(status *WebhookRecordUserStatus) {
+	w.Status = status
+	w.require(webhookRecordUserFieldStatus)
+}
+
+// SetStatusUpdatedAt sets the StatusUpdatedAt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (w *WebhookRecordUser) SetStatusUpdatedAt(statusUpdatedAt *string) {
+	w.StatusUpdatedAt = statusUpdatedAt
+	w.require(webhookRecordUserFieldStatusUpdatedAt)
+}
+
+func (w *WebhookRecordUser) UnmarshalJSON(data []byte) error {
+	type unmarshaler WebhookRecordUser
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*w = WebhookRecordUser(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *w)
+	if err != nil {
+		return err
+	}
+	w.extraProperties = extraProperties
+	w.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (w *WebhookRecordUser) MarshalJSON() ([]byte, error) {
+	type embed WebhookRecordUser
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*w),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, w.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (w *WebhookRecordUser) String() string {
+	if w == nil {
+		return "<nil>"
+	}
+	if len(w.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(w.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(w); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", w)
+}
+
+type WebhookRecordUserStatus string
+
+const (
+	WebhookRecordUserStatusSuspended WebhookRecordUserStatus = "Suspended"
+	WebhookRecordUserStatusCompliant WebhookRecordUserStatus = "Compliant"
+	WebhookRecordUserStatusBanned    WebhookRecordUserStatus = "Banned"
+)
+
+func NewWebhookRecordUserStatusFromString(s string) (WebhookRecordUserStatus, error) {
+	switch s {
+	case "Suspended":
+		return WebhookRecordUserStatusSuspended, nil
+	case "Compliant":
+		return WebhookRecordUserStatusCompliant, nil
+	case "Banned":
+		return WebhookRecordUserStatusBanned, nil
+	}
+	var t WebhookRecordUserStatus
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (w WebhookRecordUserStatus) Ptr() *WebhookRecordUserStatus {
+	return &w
+}
+
+var (
+	webhookUserPayloadFieldID               = big.NewInt(1 << 0)
+	webhookUserPayloadFieldClientID         = big.NewInt(1 << 1)
+	webhookUserPayloadFieldClientURL        = big.NewInt(1 << 2)
+	webhookUserPayloadFieldProtected        = big.NewInt(1 << 3)
+	webhookUserPayloadFieldMetadata         = big.NewInt(1 << 4)
+	webhookUserPayloadFieldStatus           = big.NewInt(1 << 5)
+	webhookUserPayloadFieldStatusUpdatedAt  = big.NewInt(1 << 6)
+	webhookUserPayloadFieldStatusUpdatedVia = big.NewInt(1 << 7)
+)
+
+type WebhookUserPayload struct {
+	ID        string                   `json:"id" url:"id"`
+	ClientID  string                   `json:"clientId" url:"clientId"`
+	ClientURL *string                  `json:"clientUrl,omitempty" url:"clientUrl,omitempty"`
+	Protected bool                     `json:"protected" url:"protected"`
+	Metadata  *Metadata                `json:"metadata,omitempty" url:"metadata,omitempty"`
+	Status    WebhookUserPayloadStatus `json:"status" url:"status"`
+	// Unix timestamp in milliseconds.
+	StatusUpdatedAt  string `json:"statusUpdatedAt" url:"statusUpdatedAt"`
+	StatusUpdatedVia string `json:"statusUpdatedVia" url:"statusUpdatedVia"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (w *WebhookUserPayload) GetID() string {
+	if w == nil {
+		return ""
+	}
+	return w.ID
+}
+
+func (w *WebhookUserPayload) GetClientID() string {
+	if w == nil {
+		return ""
+	}
+	return w.ClientID
+}
+
+func (w *WebhookUserPayload) GetClientURL() *string {
+	if w == nil {
+		return nil
+	}
+	return w.ClientURL
+}
+
+func (w *WebhookUserPayload) GetProtected() bool {
+	if w == nil {
+		return false
+	}
+	return w.Protected
+}
+
+func (w *WebhookUserPayload) GetMetadata() *Metadata {
+	if w == nil {
+		return nil
+	}
+	return w.Metadata
+}
+
+func (w *WebhookUserPayload) GetStatus() WebhookUserPayloadStatus {
+	if w == nil {
+		return ""
+	}
+	return w.Status
+}
+
+func (w *WebhookUserPayload) GetStatusUpdatedAt() string {
+	if w == nil {
+		return ""
+	}
+	return w.StatusUpdatedAt
+}
+
+func (w *WebhookUserPayload) GetStatusUpdatedVia() string {
+	if w == nil {
+		return ""
+	}
+	return w.StatusUpdatedVia
+}
+
+func (w *WebhookUserPayload) GetExtraProperties() map[string]interface{} {
+	if w == nil {
+		return nil
+	}
+	return w.extraProperties
+}
+
+func (w *WebhookUserPayload) require(field *big.Int) {
+	if w.explicitFields == nil {
+		w.explicitFields = big.NewInt(0)
+	}
+	w.explicitFields.Or(w.explicitFields, field)
+}
+
+// SetID sets the ID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (w *WebhookUserPayload) SetID(id string) {
+	w.ID = id
+	w.require(webhookUserPayloadFieldID)
+}
+
+// SetClientID sets the ClientID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (w *WebhookUserPayload) SetClientID(clientID string) {
+	w.ClientID = clientID
+	w.require(webhookUserPayloadFieldClientID)
+}
+
+// SetClientURL sets the ClientURL field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (w *WebhookUserPayload) SetClientURL(clientURL *string) {
+	w.ClientURL = clientURL
+	w.require(webhookUserPayloadFieldClientURL)
+}
+
+// SetProtected sets the Protected field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (w *WebhookUserPayload) SetProtected(protected bool) {
+	w.Protected = protected
+	w.require(webhookUserPayloadFieldProtected)
+}
+
+// SetMetadata sets the Metadata field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (w *WebhookUserPayload) SetMetadata(metadata *Metadata) {
+	w.Metadata = metadata
+	w.require(webhookUserPayloadFieldMetadata)
+}
+
+// SetStatus sets the Status field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (w *WebhookUserPayload) SetStatus(status WebhookUserPayloadStatus) {
+	w.Status = status
+	w.require(webhookUserPayloadFieldStatus)
+}
+
+// SetStatusUpdatedAt sets the StatusUpdatedAt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (w *WebhookUserPayload) SetStatusUpdatedAt(statusUpdatedAt string) {
+	w.StatusUpdatedAt = statusUpdatedAt
+	w.require(webhookUserPayloadFieldStatusUpdatedAt)
+}
+
+// SetStatusUpdatedVia sets the StatusUpdatedVia field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (w *WebhookUserPayload) SetStatusUpdatedVia(statusUpdatedVia string) {
+	w.StatusUpdatedVia = statusUpdatedVia
+	w.require(webhookUserPayloadFieldStatusUpdatedVia)
+}
+
+func (w *WebhookUserPayload) UnmarshalJSON(data []byte) error {
+	type unmarshaler WebhookUserPayload
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*w = WebhookUserPayload(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *w)
+	if err != nil {
+		return err
+	}
+	w.extraProperties = extraProperties
+	w.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (w *WebhookUserPayload) MarshalJSON() ([]byte, error) {
+	type embed WebhookUserPayload
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*w),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, w.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (w *WebhookUserPayload) String() string {
+	if w == nil {
+		return "<nil>"
+	}
+	if len(w.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(w.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(w); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", w)
+}
+
+type WebhookUserPayloadStatus string
+
+const (
+	WebhookUserPayloadStatusSuspended WebhookUserPayloadStatus = "Suspended"
+	WebhookUserPayloadStatusCompliant WebhookUserPayloadStatus = "Compliant"
+	WebhookUserPayloadStatusBanned    WebhookUserPayloadStatus = "Banned"
+)
+
+func NewWebhookUserPayloadStatusFromString(s string) (WebhookUserPayloadStatus, error) {
+	switch s {
+	case "Suspended":
+		return WebhookUserPayloadStatusSuspended, nil
+	case "Compliant":
+		return WebhookUserPayloadStatusCompliant, nil
+	case "Banned":
+		return WebhookUserPayloadStatusBanned, nil
+	}
+	var t WebhookUserPayloadStatus
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (w WebhookUserPayloadStatus) Ptr() *WebhookUserPayloadStatus {
+	return &w
 }

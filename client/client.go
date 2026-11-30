@@ -36,6 +36,21 @@ func NewClient(opts ...option.RequestOption) *Client {
 }
 
 // Create or update a record and return its moderation result immediately.
+//
+// Example:
+//
+//	request := &insion.ModerateRequest{
+//	    ClientID: "clientId",
+//	    Name: "name",
+//	    Entity: "entity",
+//	    Content: &insion.Content{
+//	        String: "content",
+//	    },
+//	}
+//	client.ModerateARecord(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) ModerateARecord(
 	ctx context.Context,
 	request *insion.ModerateRequest,
@@ -53,6 +68,21 @@ func (c *Client) ModerateARecord(
 }
 
 // Create or update a content record for asynchronous moderation. Results are delivered through webhook events when moderation is performed.
+//
+// Example:
+//
+//	request := &insion.RecordInput{
+//	    ClientID: "clientId",
+//	    Name: "name",
+//	    Entity: "entity",
+//	    Content: &insion.Content{
+//	        String: "content",
+//	    },
+//	}
+//	client.IngestARecord(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) IngestARecord(
 	ctx context.Context,
 	request insion.IngestRecordRequest,
@@ -70,6 +100,16 @@ func (c *Client) IngestARecord(
 }
 
 // Remove a record from the moderation system by its client ID.
+//
+// Example:
+//
+//	request := &insion.DeleteAPIV1IngestRequest{
+//	    ClientID: "clientId",
+//	}
+//	client.DeleteARecord(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) DeleteARecord(
 	ctx context.Context,
 	request *insion.DeleteAPIV1IngestRequest,
@@ -87,6 +127,16 @@ func (c *Client) DeleteARecord(
 }
 
 // Create or update a user without ingesting a record.
+//
+// Example:
+//
+//	request := &insion.UserInput{
+//	    ClientID: "clientId",
+//	}
+//	client.IngestAUser(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) IngestAUser(
 	ctx context.Context,
 	request *insion.UserInput,
@@ -104,6 +154,14 @@ func (c *Client) IngestAUser(
 }
 
 // List the records belonging to the authenticated organization.
+//
+// Example:
+//
+//	request := &insion.GetAPIV1RecordsRequest{}
+//	client.ListRecords(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) ListRecords(
 	ctx context.Context,
 	request *insion.GetAPIV1RecordsRequest,
@@ -121,6 +179,16 @@ func (c *Client) ListRecords(
 }
 
 // Retrieve one record by its Insion record ID.
+//
+// Example:
+//
+//	request := &insion.GetAPIV1RecordsRecordIDRequest{
+//	    RecordID: "recordId",
+//	}
+//	client.RetrieveARecord(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) RetrieveARecord(
 	ctx context.Context,
 	request *insion.GetAPIV1RecordsRecordIDRequest,
@@ -138,6 +206,14 @@ func (c *Client) RetrieveARecord(
 }
 
 // List the users belonging to the authenticated organization.
+//
+// Example:
+//
+//	request := &insion.GetAPIV1UsersRequest{}
+//	client.ListUsers(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) ListUsers(
 	ctx context.Context,
 	request *insion.GetAPIV1UsersRequest,
@@ -155,6 +231,16 @@ func (c *Client) ListUsers(
 }
 
 // Retrieve one user by its Insion user ID.
+//
+// Example:
+//
+//	request := &insion.GetAPIV1UsersUserIDRequest{
+//	    UserID: "userId",
+//	}
+//	client.RetrieveAUser(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) RetrieveAUser(
 	ctx context.Context,
 	request *insion.GetAPIV1UsersUserIDRequest,
@@ -172,6 +258,17 @@ func (c *Client) RetrieveAUser(
 }
 
 // Create an appeal for a suspended user. Appeals must be enabled for the organization.
+//
+// Example:
+//
+//	request := &insion.PostAPIV1UsersUserIDCreateAppealRequest{
+//	    UserID: "userId",
+//	    Text: "text",
+//	}
+//	client.CreateAnAppeal(
+//	    context.TODO(),
+//	    request,
+//	)
 func (c *Client) CreateAnAppeal(
 	ctx context.Context,
 	request *insion.PostAPIV1UsersUserIDCreateAppealRequest,

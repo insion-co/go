@@ -1,16 +1,16 @@
 {
   "cliVersion": "5.85.0",
   "generatorName": "fernapi/fern-go-sdk",
-  "generatorVersion": "1.49.6",
+  "generatorVersion": "1.51.0",
   "generatorConfig": {
     "packageName": "insion",
     "module": {
       "path": "github.com/insion-co/go"
     }
   },
-  "originGitCommit": "63a7eb88bbce4968dc6d66ccc0f8bcc13f91ec39",
+  "originGitCommit": "aba630548296fa63a53eb529038242f10b1e92e2",
   "originGitCommitIsDirty": true,
   "invokedBy": "manual",
-  "requestedVersion": "1.0.4",
-  "sdkVersion": "v1.0.4"
+  "requestedVersion": "1.1.0",
+  "sdkVersion": "v1.1.0"
 }
